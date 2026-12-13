@@ -1,0 +1,127 @@
+<section class="login">
+  <header class="login__encabezado">
+    <span class="login__escudo" aria-hidden="true">MB</span>
+    <p class="login__ie">Institución Educativa</p>
+    <h1>Micaela Bastidas Puyucahua</h1>
+    <p class="login__lema">«Lee y Comprende» · Plataforma de comprensión lectora</p>
+  </header>
+
+  <div class="tarjeta login__panel">
+    <div class="segmentos login__modos" role="tablist" aria-label="Tipo de usuario">
+      <button type="button" role="tab" [class.activo]="facade.modo() === 'ESTUDIANTE'"
+        [attr.aria-selected]="facade.modo() === 'ESTUDIANTE'" (click)="facade.cambiarModo('ESTUDIANTE')">
+        🎒 Estudiante
+      </button>
+      <button type="button" role="tab" [class.activo]="facade.modo() === 'DOCENTE'"
+        [attr.aria-selected]="facade.modo() === 'DOCENTE'" (click)="facade.cambiarModo('DOCENTE')">
+        👩‍🏫 Docente / Admin
+      </button>
+    </div>
+
+    @if (facade.error(); as error) {
+      <p class="alerta-error" role="alert">{{ error }}</p>
+    }
+
+    @if (facade.modo() === 'ESTUDIANTE') {
+      <h2>1. Elige tu grado</h2>
+      <div class="segmentos" aria-label="Grado">
+        @for (g of facade.grados; track g) {
+          <button type="button" class="btn-grande" [class.activo]="facade.grado() === g"
+            (click)="facade.seleccionarGrado(g)">{{ g }}.º</button>
+        }
+      </div>
+
+      <h2 class="login__subtitulo">2. Toca tu nombre</h2>
+      <ul class="login__estudiantes">
+        @for (e of facade.listaEstudiantes(); track e.id) {
+          <li>
+            <button type="button" class="btn btn-secundario btn-bloque"
+              [class.login__estudiante--activo]="facade.seleccionado()?.id === e.id"
+              [attr.aria-pressed]="facade.seleccionado()?.id === e.id"
+              (click)="facade.seleccionarEstudiante(e)">
+              {{ e.nombres }}
+            </button>
+          </li>
+        } @empty {
+          <li class="texto-suave">Aún no hay estudiantes en {{ facade.grado() }}.º grado.</li>
+        }
+      </ul>
+
+      @if (facade.seleccionado(); as elegido) {
+        <form class="login__clave" [formGroup]="facade.estudianteForm" (ngSubmit)="facade.ingresarEstudiante()">
+          <h2>3. Escribe tu contraseña</h2>
+          <p class="texto-suave">Hola, <strong>{{ elegido.nombres }}</strong> 👋</p>
+          <div class="campo">
+            <label for="clave-estudiante">Contraseña</label>
+            <input id="clave-estudiante" type="password" formControlName="contrasena"
+              autocomplete="current-password" />
+            @if (facade.estudianteForm.controls.contrasena.invalid && facade.estudianteForm.controls.contrasena.touched) {
+              <p class="texto-error">Escribe tu contraseña.</p>
+            }
+          </div>
+          <div class="login__acciones">
+            <button type="button" class="btn btn-secundario" (click)="facade.cancelarSeleccion()">No soy yo</button>
+            <button type="submit" class="btn btn-primario btn-grande">Ingresar</button>
+          </div>
+        </form>
+      }
+
+      <form class="login__registro" [formGroup]="facade.registroForm" (ngSubmit)="facade.registrarEstudiante()">
+        <h2>¿Eres nuevo? Regístrate</h2>
+        <div class="campo">
+          <label for="nombres">Tu nombre completo</label>
+          <input id="nombres" type="text" formControlName="nombres" autocomplete="name"
+            placeholder="Ej.: María Quispe Huamán" />
+          @if (facade.registroForm.controls.nombres.invalid && facade.registroForm.controls.nombres.touched) {
+            <p class="texto-error">Escribe tu nombre (mínimo 3 letras).</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="clave-nueva">Crea una contraseña</label>
+          <input id="clave-nueva" type="password" formControlName="contrasena" autocomplete="new-password" />
+          @if (facade.registroForm.controls.contrasena.invalid && facade.registroForm.controls.contrasena.touched) {
+            <p class="texto-error">La contraseña debe tener al menos {{ facade.minContrasena }} caracteres.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="clave-confirmar">Repite tu contraseña</label>
+          <input id="clave-confirmar" type="password" formControlName="confirmar" autocomplete="new-password" />
+          @if (facade.registroForm.hasError('noCoinciden') && facade.registroForm.controls.confirmar.touched) {
+            <p class="texto-error">Las contraseñas no coinciden.</p>
+          }
+        </div>
+        <button type="submit" class="btn btn-primario btn-grande btn-bloque">
+          Registrarme en {{ facade.grado() }}.º y empezar
+        </button>
+      </form>
+    } @else {
+      <form [formGroup]="facade.docenteForm" (ngSubmit)="facade.ingresarDocente()">
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" type="text" formControlName="usuario" autocomplete="username" />
+          @if (facade.docenteForm.controls.usuario.invalid && facade.docenteForm.controls.usuario.touched) {
+            <p class="texto-error">Ingresa tu usuario.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" type="password" formControlName="contrasena" autocomplete="current-password" />
+          @if (facade.docenteForm.controls.contrasena.invalid && facade.docenteForm.controls.contrasena.touched) {
+            <p class="texto-error">Ingresa tu contraseña.</p>
+          }
+        </div>
+        <h2 class="login__subtitulo">Grado a tu cargo</h2>
+        <div class="segmentos" aria-label="Grado a tu cargo">
+          @for (g of facade.grados; track g) {
+            <button type="button" class="btn-grande" [class.activo]="facade.gradoDocente() === g"
+              [attr.aria-pressed]="facade.gradoDocente() === g"
+              (click)="facade.elegirGradoDocente(g)">{{ g }}.º</button>
+          }
+        </div>
+        <p class="texto-suave login__ayuda">Los docentes solo pueden elegir el grado que tienen a cargo.</p>
+        <button type="submit" class="btn btn-primario btn-grande btn-bloque">Ingresar</button>
+        <p class="texto-suave login__ayuda">El superadministrador también ingresa por aquí (sin elegir grado).</p>
+      </form>
+    }
+  </div>
+</section>

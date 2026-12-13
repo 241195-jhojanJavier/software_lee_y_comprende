@@ -1,0 +1,56 @@
+<header class="cabecera no-imprimir">
+  <div class="cabecera__interior">
+    <div class="cabecera__marca">
+      <span class="escudo" aria-hidden="true">MB</span>
+      <div>
+        <strong class="cabecera__app">Lee y Comprende</strong>
+        <span class="cabecera__ie">I.E. Micaela Bastidas Puyucahua</span>
+      </div>
+    </div>
+    @if (shell.sesion(); as sesion) {
+      @if (sesion.rol === 'ADMINISTRADOR') {
+        <nav class="cabecera__nav" aria-label="Paneles">
+          <a routerLink="/admin" routerLinkActive="activo" ariaCurrentWhenActive="page">🏛️ Vista general</a>
+          <a routerLink="/docente" routerLinkActive="activo" ariaCurrentWhenActive="page">📊 Panel docente</a>
+        </nav>
+      }
+      <div class="cabecera__usuario">
+        <div class="cabecera__perfil">
+          <span class="cabecera__avatar" aria-hidden="true">{{ iniciales(sesion.nombre) }}</span>
+          <div class="cabecera__datos">
+            <span class="cabecera__nombre">{{ sesion.nombre }}</span>
+            <span class="cabecera__rol">{{ etiquetaRol[sesion.rol] }}</span>
+          </div>
+        </div>
+        <button type="button" class="cabecera__salir" (click)="shell.cerrarSesion()">
+          <span aria-hidden="true">⎋</span> Cerrar sesión
+        </button>
+      </div>
+    }
+  </div>
+</header>
+
+@if (shell.modoSimulado()) {
+  <p class="banda-demo no-imprimir" role="status">
+    Modo demostración: el servidor no está disponible, se usan datos simulados.
+  </p>
+}
+
+<main>
+  <router-outlet />
+</main>
+
+@if (shell.cargando()) {
+  <div class="spinner-capa" role="progressbar" aria-label="Cargando">
+    <span class="spinner"></span>
+  </div>
+}
+
+<section class="toasts no-imprimir" aria-live="polite">
+  @for (n of shell.notificaciones(); track n.id) {
+    <div class="toast" [class]="'toast--' + n.tipo" role="alert">
+      <span>{{ n.mensaje }}</span>
+      <button type="button" aria-label="Cerrar notificación" (click)="shell.cerrarNotificacion(n.id)">×</button>
+    </div>
+  }
+</section>
