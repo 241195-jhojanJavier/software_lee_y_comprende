@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "app.cors.allowed-origin",
+      "type": "java.lang.String",
+      "description": "Origen permitido para solicitudes del frontend."
+    },
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "Clave secreta JWT codificada en Base64; configurar mediante variable de entorno."
+    },
+    {
+      "name": "app.jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "Tiempo de expiración de tokens JWT en milisegundos."
+    }
+  ]
+}
