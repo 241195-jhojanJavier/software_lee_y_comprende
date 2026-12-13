@@ -12,6 +12,8 @@ public interface EvaluacionRepository extends JpaRepository<Evaluacion, Long>, J
 
     long countByEstudianteId(Long estudianteId);
 
+    List<Evaluacion> findByEstudianteIdAndLecturaId(Long estudianteId, Long lecturaId);
+
     long countByEstado(EstadoEvaluacion estado);
 
     @Query("select avg(e.notaVigesimal) from Evaluacion e")

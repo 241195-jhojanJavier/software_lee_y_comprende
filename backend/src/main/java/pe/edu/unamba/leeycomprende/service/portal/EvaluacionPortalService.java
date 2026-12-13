@@ -89,10 +89,13 @@ public class EvaluacionPortalService {
             evaluacion.getRespuestas().add(calificar(evaluacion, pregunta, respuestas.get(pregunta.getId())));
         }
         recalcular(evaluacion);
+        // Reintentar una lectura solo suma puntos si mejora la mejor nota anterior.
+        int mejorAnterior = mejorPuntaje(evaluacionRepository
+                .findByEstudianteIdAndLecturaId(estudiante.getId(), lectura.getId()));
         evaluacion = evaluacionRepository.save(evaluacion);
 
         int nota = notaEntera(evaluacion);
-        int puntosGanados = PortalMapper.puntosPorNota(nota);
+        int puntosGanados = Math.max(0, PortalMapper.puntosPorNota(nota) - mejorAnterior);
         estudiante.setPuntos(estudiante.getPuntos() + puntosGanados);
         boolean tieneCritica = preguntas.stream()
                 .anyMatch(p -> p.getNivelComprension() == NivelComprension.CRITICA);
@@ -105,14 +108,18 @@ public class EvaluacionPortalService {
         Evaluacion evaluacion = evaluacionRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("El resultado no existe."));
         verificarAcceso(usuario(username), evaluacion.getEstudiante().getId());
-        return PortalMapper.resultado(evaluacion, PortalMapper.puntosPorNota(notaEntera(evaluacion)), List.of());
+        List<Evaluacion> intentos = evaluacionRepository.findByEstudianteIdAndLecturaId(
+                evaluacion.getEstudiante().getId(), evaluacion.getLectura().getId());
+        return PortalMapper.resultado(evaluacion, puntosDelIntento(evaluacion, intentos), List.of());
     }
 
     @Transactional(readOnly = true)
     public List<PortalDto.Resultado> historial(Long estudianteId, String username) {
         verificarAcceso(usuario(username), estudianteId);
-        return evaluacionRepository.findByEstudianteIdOrderByFechaEvaluacionDesc(estudianteId).stream()
-                .map(e -> PortalMapper.resultado(e, PortalMapper.puntosPorNota(notaEntera(e)), List.of()))
+        List<Evaluacion> evaluaciones = evaluacionRepository
+                .findByEstudianteIdOrderByFechaEvaluacionDesc(estudianteId);
+        return evaluaciones.stream()
+                .map(e -> PortalMapper.resultado(e, puntosDelIntento(e, evaluaciones), List.of()))
                 .toList();
     }
 
@@ -145,7 +152,11 @@ public class EvaluacionPortalService {
             throw new ReglaNegocioException("La respuesta ya fue revisada o no existe.");
         }
         Evaluacion evaluacion = respuesta.getEvaluacion();
-        int notaAnterior = notaEntera(evaluacion);
+        Long evaluacionId = evaluacion.getId();
+        int mejorDeOtros = mejorPuntaje(evaluacionRepository
+                .findByEstudianteIdAndLecturaId(evaluacion.getEstudiante().getId(), evaluacion.getLectura().getId())
+                .stream().filter(e -> !e.getId().equals(evaluacionId)).toList());
+        int puntosAntes = Math.max(mejorDeOtros, PortalMapper.puntosPorNota(notaEntera(evaluacion)));
 
         BigDecimal puntajePregunta = respuesta.getPregunta().getPuntaje();
         respuesta.setPuntajeObtenido(puntajePregunta.multiply(BigDecimal.valueOf(revision.puntaje()))
@@ -156,7 +167,7 @@ public class EvaluacionPortalService {
         recalcular(evaluacion);
 
         Usuario estudiante = evaluacion.getEstudiante();
-        int diferencia = (notaEntera(evaluacion) - notaAnterior) * PortalMapper.PUNTOS_POR_NOTA;
+        int diferencia = Math.max(mejorDeOtros, PortalMapper.puntosPorNota(notaEntera(evaluacion))) - puntosAntes;
         estudiante.setPuntos(Math.max(0, estudiante.getPuntos() + diferencia));
     }
 
@@ -246,6 +257,21 @@ public class EvaluacionPortalService {
                     });
         });
         return nuevas;
+    }
+
+    private int mejorPuntaje(List<Evaluacion> evaluaciones) {
+        return evaluaciones.stream()
+                .mapToInt(e -> PortalMapper.puntosPorNota(notaEntera(e)))
+                .max().orElse(0);
+    }
+
+    /** Puntos que sumó un intento: lo que mejoró respecto a los intentos previos de la misma lectura. */
+    private int puntosDelIntento(Evaluacion intento, List<Evaluacion> evaluaciones) {
+        List<Evaluacion> previos = evaluaciones.stream()
+                .filter(e -> e.getLectura().getId().equals(intento.getLectura().getId()))
+                .filter(e -> e.getId() < intento.getId())
+                .toList();
+        return Math.max(0, PortalMapper.puntosPorNota(notaEntera(intento)) - mejorPuntaje(previos));
     }
 
     private void verificarAcceso(Usuario solicitante, Long estudianteId) {
