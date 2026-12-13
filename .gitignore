@@ -1,0 +1,18 @@
+# Compilados y dependencias
+node_modules/
+target/
+dist/
+coverage/
+.angular/
+.scannerwork/
+# IDE y herramientas locales
+.settings/
+.classpath
+.project
+.factorypath
+.github/modernize/
+*.log
+# Notas personales
+GUIA_ESTUDIO.md
+# Resultados de carga
+k6/resultados/
