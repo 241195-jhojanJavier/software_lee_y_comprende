@@ -1,0 +1,81 @@
+// Prueba de concurrencia: cuántos usuarios simultáneos responden en 3 s o menos.
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+const API = __ENV.API || 'http://localhost:8081/api';
+const VUS = Number(__ENV.VUS || 10);
+const DURACION = __ENV.DURACION || '1m';
+const CLAVE = __ENV.CLAVE || '123456'; // cuentas de prueba locales
+
+export const options = {
+  stages: [
+    { duration: '30s', target: VUS },
+    { duration: DURACION, target: VUS },
+    { duration: '10s', target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)<=3000'],
+    http_req_failed: ['rate<0.01'],
+  },
+  summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
+};
+
+const json = { 'Content-Type': 'application/json' };
+
+export function setup() {
+  const estudiantes = [];
+  for (let grado = 1; grado <= 5; grado++) {
+    const r = http.get(`${API}/estudiantes?grado=${grado}`);
+    if (r.status === 200) estudiantes.push(...r.json().map((e) => e.id));
+  }
+  if (estudiantes.length === 0) throw new Error('No hay estudiantes: revisa el backend y la BD.');
+  return { estudiantes };
+}
+
+let sesion = null; // una sesión por usuario virtual
+
+export default function (datos) {
+  if (!sesion) {
+    const id = datos.estudiantes[(__VU - 1) % datos.estudiantes.length];
+    const r = http.post(`${API}/auth/estudiante/login`,
+      JSON.stringify({ estudianteId: id, contrasena: CLAVE }),
+      { headers: json, tags: { name: 'login' } });
+    if (!check(r, { 'login 200': (x) => x.status === 200 })) {
+      sleep(1);
+      return;
+    }
+    sesion = { id, headers: { ...json, Authorization: `Bearer ${r.json('token')}` } };
+  }
+
+  const lista = http.get(`${API}/lecturas`, { headers: sesion.headers, tags: { name: 'listar lecturas' } });
+  check(lista, { 'lecturas 200': (x) => x.status === 200 });
+  sleep(1);
+
+  if (lista.status === 200 && lista.json().length > 0) {
+    const lecturas = lista.json();
+    const elegida = lecturas[Math.floor(Math.random() * lecturas.length)];
+    const detalle = http.get(`${API}/lecturas/${elegida.id}`,
+      { headers: sesion.headers, tags: { name: 'ver lectura' } });
+    check(detalle, { 'lectura 200': (x) => x.status === 200 });
+    sleep(2);
+  }
+
+  const historial = http.get(`${API}/estudiantes/${sesion.id}/resultados`,
+    { headers: sesion.headers, tags: { name: 'mis resultados' } });
+  check(historial, { 'resultados 200': (x) => x.status === 200 });
+  sleep(1);
+}
+
+export function handleSummary(data) {
+  const t = data.metrics.http_req_duration.values;
+  const fallos = data.metrics.http_req_failed.values.rate * 100;
+  const peticiones = data.metrics.http_reqs.values;
+  const cumple = t['p(95)'] <= 3000 && fallos < 1;
+  const fila = `| ${VUS} | ${peticiones.count} | ${peticiones.rate.toFixed(1)} | ${t.avg.toFixed(0)} | `
+    + `${t['p(95)'].toFixed(0)} | ${t.max.toFixed(0)} | ${fallos.toFixed(2)} % | ${cumple ? 'Sí' : 'No'} |\n`;
+  return {
+    stdout: `\nUsuarios | Peticiones | Pet/s | Prom ms | p95 ms | Máx ms | Errores | Cumple\n${fila}`,
+    [`k6/resultados/nivel-${String(VUS).padStart(4, '0')}.md`]: fila,
+    [`k6/resultados/nivel-${String(VUS).padStart(4, '0')}.json`]: JSON.stringify(data, null, 2),
+  };
+}
