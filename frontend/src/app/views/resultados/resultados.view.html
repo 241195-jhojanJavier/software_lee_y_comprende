@@ -1,0 +1,55 @@
+<div class="contenedor resultados">
+  @if (facade.resultado(); as r) {
+    <section class="tarjeta nota">
+      <p class="texto-suave">{{ r.lecturaTitulo }}</p>
+      <h1>Tu nota</h1>
+      <p class="nota__valor" [attr.aria-label]="'Nota ' + r.nota + ' de 20'">
+        {{ r.nota }}<span>/20</span>
+      </p>
+      @if (facade.calificativo(); as c) {
+        <p class="nota__calificativo">{{ c.codigo }} · {{ c.descripcion }}</p>
+      }
+      @if (facade.tienePendientes()) {
+        <p class="texto-suave">Nota provisional: falta la revisión docente de tu respuesta crítica.</p>
+      }
+      <p class="nota__puntos">⭐ +{{ r.puntosGanados }} puntos</p>
+      @for (i of r.insigniasNuevas; track i.codigo) {
+        <p class="etiqueta etiqueta-dorada nota__insignia">{{ i.icono }} ¡Nueva insignia: {{ i.nombre }}!</p>
+      }
+    </section>
+
+    <section class="tarjeta">
+      <h2>Desglose por nivel de comprensión</h2>
+      <ul class="niveles">
+        @for (n of facade.niveles(); track n.tipo) {
+          <li>
+            <div class="niveles__cabecera">
+              <strong>{{ n.etiqueta }}</strong>
+              @if (n.pendientes > 0) {
+                <span class="etiqueta etiqueta-dorada">Pendiente de revisión</span>
+              } @else {
+                <span>{{ n.correctas }}/{{ n.total }} · {{ n.porcentaje }}%</span>
+              }
+            </div>
+            <div class="barra"><span [style.width.%]="n.porcentaje ?? 0"></span></div>
+          </li>
+        }
+      </ul>
+
+      <h2>Retroalimentación</h2>
+      <ul class="retro">
+        @for (m of r.retroalimentacion; track $index) {
+          <li>{{ m }}</li>
+        }
+      </ul>
+
+      <div class="acciones">
+        <button type="button" class="btn btn-secundario btn-grande" (click)="facade.repetir()">Volver a leer</button>
+        <button type="button" class="btn btn-primario btn-grande" (click)="facade.volverAlMenu()">Ir a mis lecturas</button>
+      </div>
+    </section>
+  } @else if (facade.error(); as error) {
+    <p class="alerta-error" role="alert">{{ error }}</p>
+    <button type="button" class="btn btn-primario" (click)="facade.volverAlMenu()">Ir a mis lecturas</button>
+  }
+</div>

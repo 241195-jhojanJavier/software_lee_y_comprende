@@ -1,0 +1,78 @@
+.resultados {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nota {
+  text-align: center;
+  border-top: 6px solid var(--dorado);
+
+  &__valor {
+    margin: 0;
+    font-size: 5.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--guinda);
+
+    span {
+      font-size: 1.6rem;
+      color: var(--texto-suave);
+    }
+  }
+
+  &__calificativo {
+    display: inline-block;
+    margin: 0.8rem 0;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    background: var(--guinda);
+    color: var(--blanco);
+    font-weight: 700;
+  }
+
+  &__puntos {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #8a6a0a;
+  }
+
+  &__insignia {
+    font-size: 0.95rem;
+  }
+}
+
+.niveles {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.3rem;
+  }
+}
+
+.retro {
+  padding-left: 1.2rem;
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}

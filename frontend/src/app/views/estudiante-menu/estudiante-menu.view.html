@@ -1,0 +1,108 @@
+<div class="contenedor menu">
+  <section class="menu__principal">
+    <h1>¡Hola, {{ facade.estudiante()?.nombres ?? 'lector' }}! 👋</h1>
+    <p class="texto-suave">Elige una lectura, comprende el texto y gana puntos e insignias.</p>
+
+    @if (facade.error(); as error) {
+      <p class="alerta-error" role="alert">{{ error }}</p>
+    }
+
+    <div class="tarjeta menu__filtros">
+      <form class="menu__campos" [formGroup]="facade.filtrosForm">
+        <label class="sr-only" for="busqueda">Buscar lectura</label>
+        <input id="busqueda" type="search" formControlName="busqueda" placeholder="🔍 Buscar por título" />
+        <label class="sr-only" for="area">Área</label>
+        <select id="area" formControlName="area">
+          <option value="">Todas las áreas</option>
+          @for (a of facade.areas; track a) {
+            <option [value]="a">{{ a }}</option>
+          }
+        </select>
+        <label class="sr-only" for="dificultad">Dificultad</label>
+        <select id="dificultad" formControlName="dificultad">
+          <option value="">Toda dificultad</option>
+          @for (d of facade.dificultades; track d) {
+            <option [value]="d">{{ facade.etiquetaDificultad[d] }}</option>
+          }
+        </select>
+        <button type="button" class="btn btn-secundario" (click)="facade.limpiarFiltros()">Limpiar</button>
+      </form>
+    </div>
+
+    @if (facade.grado(); as grado) {
+      <h2>Lecturas de {{ grado }}.º grado</h2>
+    }
+    <ul class="catalogo">
+      @for (l of facade.lecturasFiltradas(); track l.id) {
+        <li class="tarjeta lectura">
+          <div class="lectura__etiquetas">
+            <span class="etiqueta">{{ l.area }}</span>
+            <span class="etiqueta etiqueta-dorada">{{ facade.etiquetaDificultad[l.dificultad] }}</span>
+            @if (facade.completadas().has(l.id)) {
+              <span class="etiqueta lectura__hecha">✔ Leída</span>
+            }
+          </div>
+          <h3>{{ l.titulo }}</h3>
+          <p class="texto-suave">{{ l.preguntas.length }} preguntas</p>
+          <button type="button" class="btn btn-primario btn-bloque" (click)="facade.leer(l.id)">
+            {{ facade.completadas().has(l.id) ? 'Volver a leer' : 'Leer ahora' }}
+          </button>
+        </li>
+      } @empty {
+        <li class="vacio">No hay lecturas que coincidan con tu búsqueda.</li>
+      }
+    </ul>
+  </section>
+
+  <aside class="menu__lateral">
+    <section class="tarjeta progreso">
+      <h2>Mi progreso</h2>
+      <div class="progreso__datos">
+        <div>
+          <span class="progreso__valor">{{ facade.estudiante()?.puntos ?? 0 }}</span>
+          <span class="texto-suave">Puntos</span>
+        </div>
+        <div>
+          <span class="progreso__valor progreso__valor--nivel">{{ facade.nivel().nombre }}</span>
+          <span class="texto-suave">Nivel</span>
+        </div>
+      </div>
+      <div class="barra" role="progressbar" [attr.aria-valuenow]="facade.nivel().progreso" aria-valuemin="0" aria-valuemax="100">
+        <span [style.width.%]="facade.nivel().progreso"></span>
+      </div>
+      @if (facade.nivel().siguiente; as siguiente) {
+        <p class="texto-suave progreso__meta">Te faltan {{ facade.nivel().puntosFaltantes }} puntos para ser {{ siguiente }}.</p>
+      } @else {
+        <p class="texto-suave progreso__meta">¡Alcanzaste el nivel máximo!</p>
+      }
+
+      <h3>Insignias</h3>
+      <ul class="insignias">
+        @for (i of facade.estudiante()?.insignias ?? []; track i.codigo) {
+          <li class="etiqueta etiqueta-dorada" [title]="i.descripcion">{{ i.icono }} {{ i.nombre }}</li>
+        } @empty {
+          <li class="texto-suave">Completa una lectura para ganar tu primera insignia.</li>
+        }
+      </ul>
+    </section>
+
+    <section class="tarjeta retos">
+      <h2>Retos 🎯</h2>
+      @for (r of facade.retos(); track r.codigo) {
+        <article class="reto" [class.reto--completo]="r.completado">
+          <div class="reto__cabecera">
+            <strong>{{ r.titulo }}</strong>
+            <span>{{ r.avance }}/{{ r.meta }}</span>
+          </div>
+          <p class="texto-suave">{{ r.descripcion }}</p>
+          <div class="barra"><span [style.width.%]="(r.avance / r.meta) * 100"></span></div>
+          @if (r.completado) {
+            <p class="reto__logrado">🏅 ¡Reto cumplido!</p>
+          } @else if (r.lecturaSugeridaId !== null) {
+            <button type="button" class="btn btn-dorado btn-bloque" (click)="facade.leer(r.lecturaSugeridaId)">Aceptar reto</button>
+          }
+        </article>
+      }
+    </section>
+  </aside>
+</div>

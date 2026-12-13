@@ -1,0 +1,140 @@
+<div class="contenedor evaluacion">
+  <button type="button" class="btn btn-secundario" (click)="facade.volver()">← Volver a mis lecturas</button>
+
+  @if (facade.lectura(); as lectura) {
+    <article class="tarjeta texto">
+      <div class="texto__etiquetas">
+        <span class="etiqueta">Área: {{ lectura.area }}</span>
+        <span class="etiqueta etiqueta-dorada">Dificultad: {{ facade.etiquetaDificultad[lectura.dificultad] }}</span>
+        <span class="etiqueta">{{ lectura.grado }}.º grado</span>
+      </div>
+      <h1>{{ lectura.titulo }}</h1>
+
+      <!-- Lectura en voz alta -->
+      <section class="voz" aria-label="Lectura en voz alta">
+        <div class="voz__barra">
+          <button type="button" class="voz__microfono" [class.voz__microfono--activo]="oral.escuchando()"
+            [attr.aria-pressed]="oral.escuchando()" [disabled]="oral.estado() === 'SOLICITANDO'"
+            [attr.aria-label]="oral.escuchando() ? 'Detener la lectura en voz alta' : 'Empezar a leer en voz alta'"
+            [title]="oral.escuchando() ? 'Detener' : 'Leer en voz alta'" (click)="oral.alternar()">
+            @if (oral.escuchando()) {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+            } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" />
+                <path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V20H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.08A7 7 0 0 0 19 11Z" />
+              </svg>
+            }
+          </button>
+          <div class="voz__info" aria-live="polite">
+            @switch (oral.estado()) {
+              @case ('SOLICITANDO') {
+                <strong>Pidiendo permiso del micrófono…</strong>
+                <span>Acepta el aviso del navegador para continuar.</span>
+              }
+              @case ('ESCUCHANDO') {
+                <strong class="voz__escuchando"><span class="voz__punto" aria-hidden="true"></span> Te estoy escuchando…</strong>
+                <span>Llevas el {{ oral.avance() }} % del texto. Pulsa el botón cuando termines.</span>
+              }
+              @case ('FINALIZADO') {
+                <strong>Lectura terminada</strong>
+                <span>Mira cómo leíste cada palabra en el texto.</span>
+              }
+              @default {
+                <strong>Leer en voz alta</strong>
+                <span>Pulsa el micrófono y lee el texto en voz alta. Te diré qué palabras leíste bien.</span>
+              }
+            }
+          </div>
+          @if (oral.estado() === 'FINALIZADO') {
+            <button type="button" class="btn btn-secundario voz__repetir" (click)="oral.iniciar()">↻ Intentar de nuevo</button>
+          }
+        </div>
+
+        @if (oral.error(); as error) {
+          <p class="alerta-error voz__error" role="alert">{{ error }}</p>
+        }
+
+        @if (oral.activa() && oral.estado() !== 'SOLICITANDO') {
+          <ul class="voz__leyenda" aria-label="Leyenda de colores">
+            <li><span class="palabra palabra--CORRECTA">Bien leída</span></li>
+            <li><span class="palabra palabra--APROXIMADA">Mal vocalizada</span></li>
+            <li><span class="palabra palabra--OMITIDA">Faltante</span></li>
+          </ul>
+        }
+
+        @if (oral.estado() === 'FINALIZADO' && oral.reconocidas().length > 0) {
+          <div class="voz__resultado" [class]="'voz__resultado voz__resultado--' + oral.fluidez()">
+            <div class="voz__porcentaje">
+              <span>{{ oral.resumen().precision }}%</span>
+              <small>leído correctamente</small>
+            </div>
+            <div class="voz__detalle">
+              <strong>{{ oral.etiquetaFluidez[oral.fluidez()] }}</strong>
+              <span>✔ {{ oral.resumen().correctas }} bien · ≈ {{ oral.resumen().aproximadas }} mal vocalizadas · ✕ {{ oral.resumen().omitidas }} faltantes</span>
+              <span>{{ oral.ppm() }} palabras por minuto · {{ oral.duracionSegundos() }} s</span>
+              <small class="texto-suave">
+                {{ oral.guardando() ? 'Guardando tu resultado…' : oral.guardado() ? '✔ Resultado guardado para tu docente.' : '' }}
+              </small>
+            </div>
+          </div>
+        }
+      </section>
+
+      <div class="texto__contenido" tabindex="0" aria-label="Texto de la lectura">
+        @if (oral.activa()) {
+          <p>@for (s of oral.segmentos(); track $index) {@if (oral.estadoDe(s); as estado) {<span class="palabra" [class]="'palabra palabra--' + estado" [title]="oral.etiquetaPalabra[estado]">{{ s.texto }}</span>} @else {<ng-container>{{ s.texto }}</ng-container>}}</p>
+        } @else {
+          <p>{{ lectura.texto }}</p>
+        }
+      </div>
+    </article>
+
+    <form class="tarjeta preguntas" [formGroup]="facade.form" (ngSubmit)="facade.enviar()">
+      <h2>Responde las preguntas</h2>
+
+      @for (p of facade.preguntasObjetivas(); track p.id; let i = $index) {
+        <fieldset class="pregunta" [class.pregunta--invalida]="facade.invalida(p)">
+          <legend>
+            <span class="etiqueta">{{ facade.etiquetaTipo[p.tipo] }}</span>
+            {{ i + 1 }}. {{ p.enunciado }}
+          </legend>
+          @for (opcion of p.opciones; track $index; let o = $index) {
+            <label class="opcion">
+              <input type="radio" [formControlName]="facade.clave(p)" [value]="'' + o" [name]="facade.clave(p)" />
+              <span>{{ opcion }}</span>
+            </label>
+          }
+          @if (facade.invalida(p)) {
+            <p class="texto-error">Elige una respuesta.</p>
+          }
+        </fieldset>
+      }
+
+      @for (p of facade.preguntasCriticas(); track p.id; let i = $index) {
+        <fieldset class="pregunta" [class.pregunta--invalida]="facade.invalida(p)">
+          <legend>
+            <span class="etiqueta etiqueta-dorada">{{ facade.etiquetaTipo[p.tipo] }}</span>
+            {{ facade.preguntasObjetivas().length + i + 1 }}. {{ p.enunciado }}
+          </legend>
+          <label class="sr-only" [for]="facade.clave(p)">Tu respuesta</label>
+          <textarea [id]="facade.clave(p)" rows="5" [formControlName]="facade.clave(p)"
+            placeholder="Escribe tu opinión y explica por qué piensas así..."></textarea>
+          @if (facade.invalida(p)) {
+            <p class="texto-error">Escribe al menos {{ facade.minimoCritica }} caracteres.</p>
+          }
+        </fieldset>
+      }
+
+      @if (facade.error(); as error) {
+        <p class="alerta-error" role="alert">{{ error }}</p>
+      }
+
+      <button type="submit" class="btn btn-primario btn-grande btn-bloque" [disabled]="facade.enviando()">
+        {{ facade.enviando() ? 'Enviando…' : 'Enviar respuestas' }}
+      </button>
+    </form>
+  } @else if (facade.error(); as error) {
+    <p class="alerta-error" role="alert">{{ error }}</p>
+  }
+</div>
