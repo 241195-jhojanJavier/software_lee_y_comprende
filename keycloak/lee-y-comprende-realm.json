@@ -1,0 +1,687 @@
+{
+  "realm": "lee-y-comprende",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "accessTokenLifespan": 3600,
+  "ssoSessionIdleTimeout": 3600,
+  "roles": {
+    "realm": [
+      {
+        "name": "ESTUDIANTE"
+      },
+      {
+        "name": "DOCENTE"
+      },
+      {
+        "name": "ADMINISTRADOR"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "lyc-backend",
+      "name": "Lee y Comprende API",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "lyc-backend-secret-dev",
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect",
+      "defaultClientScopes": [
+        "kc-admin-api",
+        "basic",
+        "acr",
+        "profile",
+        "email",
+        "roles",
+        "web-origins"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-lyc-backend",
+      "enabled": true,
+      "serviceAccountClientId": "lyc-backend",
+      "clientRoles": {
+        "realm-management": [
+          "manage-users",
+          "view-users",
+          "view-realm"
+        ]
+      }
+    },
+    {
+      "username": "admin",
+      "firstName": "Superadministrador",
+      "lastName": "Lee y Comprende",
+      "email": "admin@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMINISTRADOR"
+      ]
+    },
+    {
+      "username": "docente.demo",
+      "firstName": "Rosa",
+      "lastName": "Quispe Huamán",
+      "email": "docente.demo@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOCENTE"
+      ]
+    },
+    {
+      "username": "estudiante.1",
+      "firstName": "Ana",
+      "lastName": "Condori Rojas",
+      "email": "estudiante.1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "estudiante.3",
+      "firstName": "Luis",
+      "lastName": "Huamán Suyo",
+      "email": "estudiante.3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "estudiante.5",
+      "firstName": "María",
+      "lastName": "Ccahuana Paredes",
+      "email": "estudiante.5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "docente.1",
+      "firstName": "Docente 1.º grado",
+      "lastName": "A cargo",
+      "email": "docente.1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOCENTE"
+      ]
+    },
+    {
+      "username": "docente.2",
+      "firstName": "Docente 2.º grado",
+      "lastName": "A cargo",
+      "email": "docente.2@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOCENTE"
+      ]
+    },
+    {
+      "username": "docente.3",
+      "firstName": "Docente 3.º grado",
+      "lastName": "A cargo",
+      "email": "docente.3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOCENTE"
+      ]
+    },
+    {
+      "username": "docente.4",
+      "firstName": "Docente 4.º grado",
+      "lastName": "A cargo",
+      "email": "docente.4@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOCENTE"
+      ]
+    },
+    {
+      "username": "docente.5",
+      "firstName": "Docente 5.º grado",
+      "lastName": "A cargo",
+      "email": "docente.5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "DOCENTE"
+      ]
+    },
+    {
+      "username": "g1.est1",
+      "firstName": "Camila",
+      "lastName": "Quispe Mamani",
+      "email": "g1.est1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g1.est2",
+      "firstName": "Diego",
+      "lastName": "Huamán Ccori",
+      "email": "g1.est2@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g1.est3",
+      "firstName": "Valeria",
+      "lastName": "Rojas Condori",
+      "email": "g1.est3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g1.est4",
+      "firstName": "Mateo",
+      "lastName": "Flores Yupanqui",
+      "email": "g1.est4@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g1.est5",
+      "firstName": "Lucía",
+      "lastName": "Ccahuana Soto",
+      "email": "g1.est5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g2.est1",
+      "firstName": "Sebastián",
+      "lastName": "Paredes Lazo",
+      "email": "g2.est1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g2.est2",
+      "firstName": "Sofía",
+      "lastName": "Mamani Huaylla",
+      "email": "g2.est2@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g2.est3",
+      "firstName": "Joaquín",
+      "lastName": "Ayala Quispe",
+      "email": "g2.est3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g2.est4",
+      "firstName": "Fernanda",
+      "lastName": "Choque Álvarez",
+      "email": "g2.est4@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g2.est5",
+      "firstName": "Rodrigo",
+      "lastName": "Salas Huamán",
+      "email": "g2.est5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g3.est1",
+      "firstName": "Valentina",
+      "lastName": "Torres Cusi",
+      "email": "g3.est1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g3.est2",
+      "firstName": "Thiago",
+      "lastName": "Vargas Illanes",
+      "email": "g3.est2@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g3.est3",
+      "firstName": "Isabella",
+      "lastName": "Cruz Apaza",
+      "email": "g3.est3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g3.est4",
+      "firstName": "Gael",
+      "lastName": "Mendoza Pillco",
+      "email": "g3.est4@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g3.est5",
+      "firstName": "Renata",
+      "lastName": "Ccama Ríos",
+      "email": "g3.est5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g4.est1",
+      "firstName": "Adrián",
+      "lastName": "Gutiérrez Sulca",
+      "email": "g4.est1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g4.est2",
+      "firstName": "Mía",
+      "lastName": "Palomino Ramos",
+      "email": "g4.est2@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g4.est3",
+      "firstName": "Bruno",
+      "lastName": "Villca Ortiz",
+      "email": "g4.est3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g4.est4",
+      "firstName": "Luciana",
+      "lastName": "Zegarra Luna",
+      "email": "g4.est4@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g4.est5",
+      "firstName": "Ian",
+      "lastName": "Tapia Cabrera",
+      "email": "g4.est5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g5.est1",
+      "firstName": "Alessandra",
+      "lastName": "Huanca Peña",
+      "email": "g5.est1@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g5.est2",
+      "firstName": "Máximo",
+      "lastName": "Ccopa Guzmán",
+      "email": "g5.est2@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g5.est3",
+      "firstName": "Ximena",
+      "lastName": "Delgado Aucca",
+      "email": "g5.est3@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g5.est4",
+      "firstName": "Santiago",
+      "lastName": "Núñez Colque",
+      "email": "g5.est4@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    },
+    {
+      "username": "g5.est5",
+      "firstName": "Antonella",
+      "lastName": "Arce Meza",
+      "email": "g5.est5@lyc.local",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "123456",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ESTUDIANTE"
+      ]
+    }
+  ]
+}
