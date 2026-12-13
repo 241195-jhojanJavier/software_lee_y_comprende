@@ -26,6 +26,7 @@ final class PortalMapper {
     static final int PUNTOS_POR_NOTA = 5;
     static final int BONO_NOTA_PERFECTA = 20;
     private static final double UMBRAL_LOGRO = 0.75;
+    private static final int MIN_OPCIONES = 2;
     private static final int MAX_OPCIONES = 4;
 
     private static final Map<String, String> ICONOS = Map.of(
@@ -135,6 +136,9 @@ final class PortalMapper {
                 .map(o -> o == null ? "" : o.trim()).toList();
         if (opciones.size() > MAX_OPCIONES) {
             throw new ReglaNegocioException("Una pregunta admite como máximo " + MAX_OPCIONES + " opciones");
+        }
+        if (opciones.stream().filter(o -> !o.isEmpty()).count() < MIN_OPCIONES) {
+            throw new ReglaNegocioException("Una pregunta objetiva necesita al menos " + MIN_OPCIONES + " opciones");
         }
         Integer correcta = dto.respuestaCorrecta();
         if (correcta == null || correcta < 0 || correcta >= opciones.size() || opciones.get(correcta).isEmpty()) {
