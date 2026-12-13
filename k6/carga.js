@@ -13,10 +13,13 @@ export const options = {
     { duration: DURACION, target: VUS },
     { duration: '10s', target: 0 },
   ],
+  // Solo se mide la carga; la preparación (setup) no cuenta.
   thresholds: {
-    http_req_duration: ['p(95)<=3000'],
-    http_req_failed: ['rate<0.01'],
+    'http_req_duration{scenario:default}': ['p(95)<=3000'],
+    'http_req_failed{scenario:default}': ['rate<0.01'],
+    'http_reqs{scenario:default}': ['count>0'],
   },
+  setupTimeout: '3m',
   summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
 };
 
@@ -28,8 +31,16 @@ export function setup() {
     const r = http.get(`${API}/estudiantes?grado=${grado}`);
     if (r.status === 200) estudiantes.push(...r.json().map((e) => e.id));
   }
-  if (estudiantes.length === 0) throw new Error('No hay estudiantes: revisa el backend y la BD.');
-  return { estudiantes };
+  // Descarta las cuentas de prueba que no pueden iniciar sesión y las informa.
+  const validos = estudiantes.filter((id) => {
+    const r = http.post(`${API}/auth/estudiante/login`,
+      JSON.stringify({ estudianteId: id, contrasena: CLAVE }),
+      { headers: json, responseCallback: http.expectedStatuses({ min: 200, max: 599 }) });
+    if (r.status !== 200) console.warn(`Estudiante id=${id} no puede iniciar sesion (HTTP ${r.status}): ${r.body}`);
+    return r.status === 200;
+  });
+  if (validos.length === 0) throw new Error('Ningun estudiante puede iniciar sesion: revisa Keycloak y la BD.');
+  return { estudiantes: validos };
 }
 
 let sesion = null; // una sesión por usuario virtual
@@ -67,9 +78,9 @@ export default function (datos) {
 }
 
 export function handleSummary(data) {
-  const t = data.metrics.http_req_duration.values;
-  const fallos = data.metrics.http_req_failed.values.rate * 100;
-  const peticiones = data.metrics.http_reqs.values;
+  const t = data.metrics['http_req_duration{scenario:default}'].values;
+  const fallos = data.metrics['http_req_failed{scenario:default}'].values.rate * 100;
+  const peticiones = data.metrics['http_reqs{scenario:default}'].values;
   const cumple = t['p(95)'] <= 3000 && fallos < 1;
   const fila = `| ${VUS} | ${peticiones.count} | ${peticiones.rate.toFixed(1)} | ${t.avg.toFixed(0)} | `
     + `${t['p(95)'].toFixed(0)} | ${t.max.toFixed(0)} | ${fallos.toFixed(2)} % | ${cumple ? 'Sí' : 'No'} |\n`;
