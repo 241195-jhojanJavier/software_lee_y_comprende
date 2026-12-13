@@ -1,0 +1,616 @@
+// Panel de administración. Solo usa los colores institucionales definidos en styles.scss.
+$espacio: 1.5rem;
+
+.admin {
+  display: grid;
+  gap: $espacio;
+
+  // ---------- Encabezado ----------
+  &__cabecera {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--borde);
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 800;
+    }
+  }
+
+  &__antetitulo {
+    margin: 0 0 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a6d0b;
+  }
+
+  &__descripcion {
+    margin: 0.35rem 0 0;
+    color: var(--texto-suave);
+  }
+
+  &__titulo-seccion {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  // ---------- Resumen ----------
+  &__resumen {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: $espacio;
+
+    @media (max-width: 960px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__cifras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 720px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__kpi {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 96px;
+    padding: 1rem 1.1rem;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+
+    p {
+      margin: 0;
+    }
+
+    &--alerta {
+      border-color: var(--dorado);
+      background: linear-gradient(0deg, var(--dorado-suave), var(--blanco));
+    }
+  }
+
+  &__kpi-icono {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--guinda-suave);
+    font-size: 1.3rem;
+  }
+
+  &__kpi-etiqueta {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+
+  &__kpi-valor {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--guinda);
+    font-variant-numeric: tabular-nums;
+
+    small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+    }
+  }
+
+  &__grados {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    ul {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr 2rem;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  }
+
+  &__grado {
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+
+  &__numero {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto);
+  }
+
+  &__barra {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--guinda-suave);
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--guinda);
+      transition: width 0.4s ease;
+    }
+  }
+
+  &__cargando {
+    margin: 0;
+    color: var(--texto-suave);
+  }
+
+  // ---------- Nuevo docente ----------
+  &__nuevo {
+    border-top: 4px solid var(--dorado);
+  }
+
+  &__nuevo-cabecera {
+    margin-bottom: 1.25rem;
+
+    p {
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  &__formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 1.25rem;
+
+    .campo label {
+      font-size: 0.9rem;
+    }
+  }
+
+  &__formulario-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    grid-column: 1 / -1;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde);
+  }
+
+  // ---------- Cuentas ----------
+  &__cuentas {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  &__cuentas-cabecera {
+    padding: 1.25rem 1.5rem 0;
+
+    p {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+    }
+  }
+
+  &__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  &__pestanas {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 12px;
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+
+      &:hover {
+        color: var(--guinda);
+        background: var(--guinda-suave);
+      }
+
+      &:focus-visible {
+        outline: 3px solid var(--dorado);
+        outline-offset: 1px;
+      }
+
+      &.activo {
+        background: var(--guinda);
+        color: var(--blanco);
+
+        .admin__contador {
+          background: rgb(255 255 255 / 22%);
+          color: var(--blanco);
+        }
+      }
+    }
+  }
+
+  &__contador {
+    min-width: 1.5rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--borde);
+    font-size: 0.78rem;
+    text-align: center;
+    color: var(--texto);
+  }
+
+  &__buscador {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 380px;
+
+    input {
+      min-height: 44px;
+      padding-left: 2.4rem;
+    }
+  }
+
+  &__lupa {
+    position: absolute;
+    top: 50%;
+    left: 0.8rem;
+    transform: translateY(-50%);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  // ---------- Tabla ----------
+  &__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+
+    th,
+    td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--borde);
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      padding-left: 1.5rem;
+    }
+
+    th:last-child,
+    td:last-child {
+      padding-right: 1.5rem;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--guinda-suave);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--guinda);
+    }
+
+    tbody tr {
+      transition: background-color 0.15s;
+
+      &:hover {
+        background: var(--fondo);
+      }
+
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+
+    .centro {
+      text-align: center;
+    }
+
+    .numero {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .derecha {
+      text-align: right;
+    }
+  }
+
+  &__persona {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  &__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--guinda-suave);
+    color: var(--guinda);
+
+    &--DOCENTE {
+      background: var(--guinda);
+      color: var(--blanco);
+    }
+
+    &--ADMINISTRADOR {
+      background: var(--dorado);
+      color: var(--guinda-hover);
+    }
+  }
+
+  &__nombre {
+    display: block;
+    font-weight: 700;
+    color: var(--texto);
+  }
+
+  &__usuario {
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+  }
+
+  &__rol {
+    display: inline-block;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--guinda-suave);
+    color: var(--guinda);
+
+    &--DOCENTE {
+      background: var(--guinda);
+      color: var(--blanco);
+    }
+
+    &--ADMINISTRADOR {
+      background: var(--dorado-suave);
+      color: #7a5d06;
+      box-shadow: inset 0 0 0 1px var(--dorado);
+    }
+  }
+
+  &__estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b9adb1;
+    }
+
+    &--activa {
+      color: var(--exito);
+
+      &::before {
+        background: var(--exito);
+      }
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  &__accion {
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    background: var(--blanco);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--guinda);
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+
+    &:hover {
+      border-color: var(--guinda);
+      background: var(--guinda-suave);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--dorado);
+      outline-offset: 1px;
+    }
+
+    &--peligro {
+      color: var(--error);
+
+      &:hover {
+        border-color: var(--error);
+        background: #fdecea;
+      }
+    }
+
+    &--exito {
+      color: var(--exito);
+
+      &:hover {
+        border-color: var(--exito);
+        background: #e3f3e9;
+      }
+    }
+  }
+
+  &__tu-cuenta {
+    padding: 0 0.5rem;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--texto-suave);
+  }
+
+  &__inactivo {
+    .admin__persona,
+    td:nth-child(2),
+    td:nth-child(3),
+    td:nth-child(4),
+    td:nth-child(5) {
+      opacity: 0.5;
+    }
+  }
+
+  &__vacio {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1rem;
+    color: var(--texto-suave);
+    white-space: normal;
+
+    span {
+      font-size: 2rem;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // ---------- Carga (esqueleto) ----------
+  &__esqueleto {
+    display: block;
+    min-height: 96px;
+    border-radius: var(--radio);
+    background: linear-gradient(90deg, var(--borde) 0%, var(--fondo) 50%, var(--borde) 100%);
+    background-size: 200% 100%;
+    animation: brillo 1.2s ease-in-out infinite;
+  }
+
+  &__fila-esqueleto .admin__esqueleto {
+    min-height: 22px;
+    border-radius: 6px;
+  }
+
+  // ---------- Modal ----------
+  &__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgb(43 33 36 / 50%);
+  }
+
+  &__modal-caja {
+    width: min(440px, 100%);
+    overflow: hidden;
+    background: var(--blanco);
+    border-radius: var(--radio);
+    box-shadow: 0 20px 50px rgb(43 33 36 / 30%);
+  }
+
+  &__modal-cabecera {
+    padding: 1.25rem 1.5rem;
+    background: var(--guinda);
+    color: var(--blanco);
+    border-bottom: 3px solid var(--dorado);
+
+    h2 {
+      margin: 0;
+      color: var(--blanco);
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+  }
+
+  &__modal-cuerpo {
+    padding: 1.25rem 1.5rem 0.25rem;
+  }
+
+  &__modal-pie {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background: var(--fondo);
+    border-top: 1px solid var(--borde);
+  }
+}
+
+@keyframes brillo {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin__esqueleto {
+    animation: none;
+  }
+}

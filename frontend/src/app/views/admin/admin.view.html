@@ -1,0 +1,288 @@
+<div class="contenedor admin">
+  <!-- Encabezado de la página -->
+  <header class="admin__cabecera">
+    <div>
+      <p class="admin__antetitulo">Superadministrador</p>
+      <h1>Vista general del sistema</h1>
+      <p class="admin__descripcion">Supervisa las cuentas y la actividad de la plataforma Lee y Comprende.</p>
+    </div>
+    <button type="button" class="btn btn-primario" (click)="facade.alternarNuevoDocente()"
+      [attr.aria-expanded]="facade.mostrarNuevoDocente()">
+      {{ facade.mostrarNuevoDocente() ? '✕ Cancelar' : '➕ Nuevo docente' }}
+    </button>
+  </header>
+
+  <!-- Resumen -->
+  <div class="admin__resumen">
+    <section class="admin__cifras" aria-label="Resumen del sistema">
+      @if (facade.resumen(); as r) {
+        <article class="admin__kpi">
+          <span class="admin__kpi-icono" aria-hidden="true">🎒</span>
+          <div>
+            <p class="admin__kpi-etiqueta">Estudiantes activos</p>
+            <p class="admin__kpi-valor">{{ r.estudiantes }}</p>
+          </div>
+        </article>
+        <article class="admin__kpi">
+          <span class="admin__kpi-icono" aria-hidden="true">👩‍🏫</span>
+          <div>
+            <p class="admin__kpi-etiqueta">Docentes activos</p>
+            <p class="admin__kpi-valor">{{ r.docentes }}</p>
+          </div>
+        </article>
+        <article class="admin__kpi">
+          <span class="admin__kpi-icono" aria-hidden="true">📚</span>
+          <div>
+            <p class="admin__kpi-etiqueta">Lecturas publicadas</p>
+            <p class="admin__kpi-valor">{{ r.lecturas }}</p>
+          </div>
+        </article>
+        <article class="admin__kpi">
+          <span class="admin__kpi-icono" aria-hidden="true">✅</span>
+          <div>
+            <p class="admin__kpi-etiqueta">Evaluaciones rendidas</p>
+            <p class="admin__kpi-valor">{{ r.evaluaciones }}</p>
+          </div>
+        </article>
+        <article class="admin__kpi">
+          <span class="admin__kpi-icono" aria-hidden="true">📊</span>
+          <div>
+            <p class="admin__kpi-etiqueta">Promedio general</p>
+            <p class="admin__kpi-valor">{{ r.promedioGeneral }}<small> / 20</small></p>
+          </div>
+        </article>
+        <article class="admin__kpi" [class.admin__kpi--alerta]="r.evaluacionesPendientes > 0">
+          <span class="admin__kpi-icono" aria-hidden="true">📝</span>
+          <div>
+            <p class="admin__kpi-etiqueta">Por revisar</p>
+            <p class="admin__kpi-valor">{{ r.evaluacionesPendientes }}</p>
+          </div>
+        </article>
+      } @else {
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="admin__kpi admin__esqueleto" aria-hidden="true"></div>
+        }
+      }
+    </section>
+
+    <section class="tarjeta admin__grados" aria-labelledby="titulo-grados">
+      <h2 id="titulo-grados" class="admin__titulo-seccion">Estudiantes por grado</h2>
+      @if (facade.resumen(); as r) {
+        <ul>
+          @for (g of r.estudiantesPorGrado; track g.grado) {
+            <li>
+              <span class="admin__grado">{{ g.grado }}.º</span>
+              <span class="admin__barra" aria-hidden="true">
+                <span [style.width.%]="(g.estudiantes / facade.maxPorGrado()) * 100"></span>
+              </span>
+              <strong class="admin__numero">{{ g.estudiantes }}</strong>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="admin__cargando">Cargando…</p>
+      }
+    </section>
+  </div>
+
+  <!-- Formulario de nuevo docente -->
+  @if (facade.mostrarNuevoDocente()) {
+    <section class="tarjeta admin__nuevo" aria-labelledby="titulo-nuevo">
+      <div class="admin__nuevo-cabecera">
+        <h2 id="titulo-nuevo" class="admin__titulo-seccion">Registrar nuevo docente</h2>
+        <p class="texto-suave">El docente podrá ingresar con este usuario y contraseña.</p>
+      </div>
+      <form class="admin__formulario" [formGroup]="facade.docenteForm" (ngSubmit)="facade.crearDocente()">
+        <div class="campo">
+          <label for="doc-nombres">Nombres</label>
+          <input id="doc-nombres" type="text" formControlName="nombres" />
+          @if (facade.docenteForm.controls.nombres.invalid && facade.docenteForm.controls.nombres.touched) {
+            <p class="texto-error">Ingresa los nombres.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="doc-apellidos">Apellidos</label>
+          <input id="doc-apellidos" type="text" formControlName="apellidos" />
+          @if (facade.docenteForm.controls.apellidos.invalid && facade.docenteForm.controls.apellidos.touched) {
+            <p class="texto-error">Ingresa los apellidos.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="doc-grado">Grado a cargo</label>
+          <select id="doc-grado" formControlName="grado">
+            <option [ngValue]="0">Elige un grado…</option>
+            @for (g of facade.grados; track g) {
+              <option [ngValue]="g">{{ g }}.º grado</option>
+            }
+          </select>
+          @if (facade.docenteForm.controls.grado.invalid && facade.docenteForm.controls.grado.touched) {
+            <p class="texto-error">Elige el grado a cargo.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="doc-usuario">Usuario</label>
+          <input id="doc-usuario" type="text" formControlName="usuario" autocomplete="off" />
+          @if (facade.docenteForm.controls.usuario.invalid && facade.docenteForm.controls.usuario.touched) {
+            <p class="texto-error">Mínimo 3 caracteres.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="doc-clave">Contraseña</label>
+          <input id="doc-clave" type="password" formControlName="contrasena" autocomplete="new-password" />
+          @if (facade.docenteForm.controls.contrasena.invalid && facade.docenteForm.controls.contrasena.touched) {
+            <p class="texto-error">Mínimo {{ facade.minContrasena }} caracteres.</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="doc-confirmar">Repite la contraseña</label>
+          <input id="doc-confirmar" type="password" formControlName="confirmar" autocomplete="new-password" />
+          @if (facade.docenteForm.hasError('noCoinciden') && facade.docenteForm.controls.confirmar.touched) {
+            <p class="texto-error">Las contraseñas no coinciden.</p>
+          }
+        </div>
+        <div class="admin__formulario-acciones">
+          <button type="button" class="btn btn-secundario" (click)="facade.alternarNuevoDocente()">Cancelar</button>
+          <button type="submit" class="btn btn-primario">Crear docente</button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <!-- Cuentas -->
+  <section class="tarjeta admin__cuentas" aria-labelledby="titulo-cuentas">
+    <div class="admin__cuentas-cabecera">
+      <div>
+        <h2 id="titulo-cuentas" class="admin__titulo-seccion">Cuentas</h2>
+        <p class="texto-suave">{{ facade.filas().length }} de {{ facade.usuarios().length }} cuentas</p>
+      </div>
+    </div>
+
+    <div class="admin__filtros">
+      <div class="admin__pestanas" role="group" aria-label="Filtrar por rol">
+        @for (r of roles; track r.valor) {
+          <button type="button" [class.activo]="facade.filtroRol() === r.valor"
+            [attr.aria-pressed]="facade.filtroRol() === r.valor" (click)="facade.filtroRol.set(r.valor)">
+            {{ r.etiqueta }}
+            <span class="admin__contador">{{ facade.conteoPorRol()[r.valor] }}</span>
+          </button>
+        }
+      </div>
+      <div class="admin__buscador">
+        <label class="sr-only" for="admin-busqueda">Buscar cuenta</label>
+        <span class="admin__lupa" aria-hidden="true">🔍</span>
+        <input id="admin-busqueda" type="search" placeholder="Buscar por nombre o usuario"
+          [value]="facade.busqueda()" (input)="buscar($event)" />
+      </div>
+    </div>
+
+    <div class="tabla-responsive admin__tabla-contenedor">
+      <table class="admin__tabla">
+        <thead>
+          <tr>
+            <th scope="col">Cuenta</th>
+            <th scope="col">Rol</th>
+            <th scope="col" class="centro">Grado</th>
+            <th scope="col" class="numero">Evaluaciones</th>
+            <th scope="col" class="numero">Puntos</th>
+            <th scope="col">Estado</th>
+            <th scope="col" class="derecha">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (facade.cargandoUsuarios()) {
+            @for (i of [1, 2, 3, 4]; track i) {
+              <tr class="admin__fila-esqueleto" aria-hidden="true">
+                <td colspan="7"><span class="admin__esqueleto"></span></td>
+              </tr>
+            }
+          } @else {
+            @for (u of facade.filas(); track u.id) {
+              <tr [class.admin__inactivo]="!u.activo">
+                <td>
+                  <div class="admin__persona">
+                    <span class="admin__avatar" [class]="'admin__avatar admin__avatar--' + u.rol" aria-hidden="true">
+                      {{ facade.iniciales(u.nombre) }}
+                    </span>
+                    <div>
+                      <span class="admin__nombre">{{ u.nombre }}</span>
+                      <code class="admin__usuario">{{ u.usuario }}</code>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="admin__rol" [class]="'admin__rol admin__rol--' + u.rol">{{ facade.etiquetaRol[u.rol] }}</span>
+                </td>
+                <td class="centro">{{ u.grado ? u.grado + '.º' : '—' }}</td>
+                <td class="numero">{{ u.rol === 'ESTUDIANTE' ? u.evaluaciones : '—' }}</td>
+                <td class="numero">{{ u.rol === 'ESTUDIANTE' ? u.puntos : '—' }}</td>
+                <td>
+                  <span class="admin__estado" [class.admin__estado--activa]="u.activo">
+                    {{ u.activo ? 'Activa' : 'Desactivada' }}
+                  </span>
+                </td>
+                <td>
+                  <div class="admin__acciones">
+                    <button type="button" class="admin__accion" (click)="facade.abrirRestablecer(u)">🔑 Contraseña</button>
+                    @if (!facade.esUsuarioActual(u)) {
+                      <button type="button" class="admin__accion"
+                        [class.admin__accion--peligro]="u.activo" [class.admin__accion--exito]="!u.activo"
+                        (click)="facade.alternarEstado(u)">
+                        {{ u.activo ? 'Desactivar' : 'Activar' }}
+                      </button>
+                    } @else {
+                      <span class="admin__tu-cuenta">Tu cuenta</span>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7">
+                  <div class="admin__vacio">
+                    <span aria-hidden="true">🔎</span>
+                    <p><strong>No hay cuentas que coincidan.</strong></p>
+                    @if (facade.hayFiltros()) {
+                      <button type="button" class="btn btn-secundario" (click)="facade.limpiarFiltros()">Limpiar filtros</button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Modal: restablecer contraseña -->
+  @if (facade.editando(); as u) {
+    <div class="admin__modal" role="dialog" aria-modal="true" aria-labelledby="titulo-clave">
+      <form class="admin__modal-caja" [formGroup]="facade.claveForm" (ngSubmit)="facade.guardarContrasena()">
+        <header class="admin__modal-cabecera">
+          <h2 id="titulo-clave">Nueva contraseña</h2>
+          <p>Para <strong>{{ u.nombre }}</strong> · {{ facade.etiquetaRol[u.rol] }}</p>
+        </header>
+        <div class="admin__modal-cuerpo">
+          <div class="campo">
+            <label for="nueva-clave">Contraseña</label>
+            <input id="nueva-clave" type="password" formControlName="contrasena" autocomplete="new-password" />
+            @if (facade.claveForm.controls.contrasena.invalid && facade.claveForm.controls.contrasena.touched) {
+              <p class="texto-error">Mínimo {{ facade.minContrasena }} caracteres.</p>
+            }
+          </div>
+          <div class="campo">
+            <label for="nueva-confirmar">Repite la contraseña</label>
+            <input id="nueva-confirmar" type="password" formControlName="confirmar" autocomplete="new-password" />
+            @if (facade.claveForm.hasError('noCoinciden') && facade.claveForm.controls.confirmar.touched) {
+              <p class="texto-error">Las contraseñas no coinciden.</p>
+            }
+          </div>
+        </div>
+        <footer class="admin__modal-pie">
+          <button type="button" class="btn btn-secundario" (click)="facade.cancelarRestablecer()">Cancelar</button>
+          <button type="submit" class="btn btn-primario">Guardar</button>
+        </footer>
+      </form>
+    </div>
+  }
+</div>
