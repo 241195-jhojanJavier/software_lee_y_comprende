@@ -1,0 +1,27 @@
+info:
+  name: apiAdminUsuarioUpdateContrasena
+  type: http
+  seq: 24
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/admin/usuarios/:id/contrasena"
+  params:
+    - name: id
+      value: "2"
+      type: path
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "contrasena": "nueva123"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

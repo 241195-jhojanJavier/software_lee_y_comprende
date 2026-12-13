@@ -1,0 +1,24 @@
+info:
+  name: apiLecturaGetAll
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/lecturas?grado=3&area=naturaleza&dificultad=INTERMEDIA"
+  params:
+    - name: grado
+      value: "3"
+      type: query
+    - name: area
+      value: "naturaleza"
+      type: query
+    - name: dificultad
+      value: "INTERMEDIA"
+      type: query
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

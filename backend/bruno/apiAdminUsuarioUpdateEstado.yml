@@ -1,0 +1,27 @@
+info:
+  name: apiAdminUsuarioUpdateEstado
+  type: http
+  seq: 25
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/admin/usuarios/:id/estado"
+  params:
+    - name: id
+      value: "2"
+      type: path
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "activo": true
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

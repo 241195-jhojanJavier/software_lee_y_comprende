@@ -1,0 +1,28 @@
+info:
+  name: apiEvaluacionCriticaUpdate
+  type: http
+  seq: 16
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/evaluaciones/criticas/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "puntaje": 1,
+        "comentario": "Buena reflexión"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

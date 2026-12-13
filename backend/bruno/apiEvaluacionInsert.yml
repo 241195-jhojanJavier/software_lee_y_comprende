@@ -1,0 +1,41 @@
+info:
+  name: apiEvaluacionInsert
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/evaluaciones"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "lecturaId": 1,
+        "estudianteId": 3,
+        "respuestas": [
+          {
+            "preguntaId": 1,
+            "opcion": 1,
+            "texto": null
+          },
+          {
+            "preguntaId": 2,
+            "opcion": 0,
+            "texto": null
+          },
+          {
+            "preguntaId": 3,
+            "opcion": null,
+            "texto": "Creo que el zorro debió aceptarse como es."
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

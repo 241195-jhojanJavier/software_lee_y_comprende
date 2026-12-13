@@ -1,0 +1,61 @@
+info:
+  name: apiLecturaUpdate
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/lecturas/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "titulo": "El zorro y el cóndor",
+        "area": "Cuentos",
+        "dificultad": "BASICA",
+        "grado": 3,
+        "texto": "Había una vez un zorro que quería volar como el cóndor...",
+        "preguntas": [
+          {
+            "tipo": "LITERAL",
+            "enunciado": "¿Qué quería hacer el zorro?",
+            "opciones": [
+              "Nadar",
+              "Volar",
+              "Correr",
+              "Dormir"
+            ],
+            "respuestaCorrecta": 1
+          },
+          {
+            "tipo": "INFERENCIAL",
+            "enunciado": "¿Por qué el zorro envidiaba al cóndor?",
+            "opciones": [
+              "Porque era grande",
+              "Porque podía volar",
+              "Porque comía mucho",
+              "Porque cantaba"
+            ],
+            "respuestaCorrecta": 1
+          },
+          {
+            "tipo": "CRITICA",
+            "enunciado": "¿Qué opinas de la actitud del zorro?",
+            "opciones": [],
+            "respuestaCorrecta": null
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

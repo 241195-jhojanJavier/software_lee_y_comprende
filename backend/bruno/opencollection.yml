@@ -1,0 +1,9 @@
+opencollection: 1.0.0
+
+info:
+  name: LeeYComprende
+  version: 1.0.0
+
+extensions:
+  bruno:
+    defaultEnvironment: Local

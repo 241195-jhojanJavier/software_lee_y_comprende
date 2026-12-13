@@ -1,0 +1,29 @@
+info:
+  name: apiLecturaOralInsert
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/lecturas-orales"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "lecturaId": 1,
+        "estudianteId": 3,
+        "palabrasTotal": 120,
+        "correctas": 100,
+        "aproximadas": 12,
+        "omitidas": 8,
+        "duracionSegundos": 90
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true

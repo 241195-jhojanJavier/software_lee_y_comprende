@@ -1,0 +1,14 @@
+info:
+  name: apiAdminRespaldoGet
+  type: http
+  seq: 26
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/admin/respaldo"
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
