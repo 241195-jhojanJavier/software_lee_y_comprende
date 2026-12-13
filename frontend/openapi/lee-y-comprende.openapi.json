@@ -1,0 +1,3680 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LeeYComprende",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8081"
+    }
+  ],
+  "paths": {
+    "/api/auth/docente/login": {
+      "post": {
+        "summary": "apiAuthDocenteLogin",
+        "description": "apiAuthDocenteLogin",
+        "operationId": "apiauthdocentelogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiauthdocenteloginRequest"
+              },
+              "examples": {
+                "apiAuthAdminLogin": {
+                  "value": {
+                    "contrasena": "123456",
+                    "usuario": "admin"
+                  }
+                },
+                "apiAuthDocenteLogin": {
+                  "value": {
+                    "contrasena": "123456",
+                    "usuario": "docente.demo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "apiAuthDocenteLogin OK / apiAuthAdminLogin OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiauthdocenteloginResponse"
+                },
+                "examples": {
+                  "apiAuthAdminLogin OK": {
+                    "value": {
+                      "nombre": "Administración Lee y Comprende",
+                      "rol": "ADMINISTRADOR",
+                      "token": "eyJhbGciOiJIUzI1NiJ9.ejemplo.firma",
+                      "usuarioId": 1
+                    }
+                  },
+                  "apiAuthDocenteLogin OK": {
+                    "value": {
+                      "nombre": "Rosa Quispe Huamán",
+                      "rol": "DOCENTE",
+                      "token": "eyJhbGciOiJIUzI1NiJ9.ejemplo.firma",
+                      "usuarioId": 2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/auth/estudiante/login": {
+      "post": {
+        "summary": "apiAuthEstudianteLogin",
+        "description": "apiAuthEstudianteLogin",
+        "operationId": "apiauthestudiantelogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiauthestudianteloginRequest"
+              },
+              "examples": {
+                "apiAuthEstudianteLogin": {
+                  "value": {
+                    "contrasena": "123456",
+                    "estudianteId": 3
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "apiAuthEstudianteLogin OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiauthestudianteloginResponse"
+                },
+                "examples": {
+                  "apiAuthEstudianteLogin OK": {
+                    "value": {
+                      "nombre": "Ana Condori Rojas",
+                      "rol": "ESTUDIANTE",
+                      "token": "eyJhbGciOiJIUzI1NiJ9.ejemplo.firma",
+                      "usuarioId": 3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/estudiantes": {
+      "get": {
+        "summary": "apiEstudianteGetByGrado",
+        "description": "apiEstudianteGetByGrado",
+        "operationId": "apiestudiantegetbygrado",
+        "parameters": [
+          {
+            "name": "grado",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "apiEstudianteGetByGrado OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "grado": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "id": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "insignias": {
+                        "type": "array",
+                        "items": {},
+                        "example": []
+                      },
+                      "nombres": {
+                        "type": "string",
+                        "example": "Ana Condori Rojas"
+                      },
+                      "puntos": {
+                        "type": "number",
+                        "example": 0
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "grado": 1,
+                      "id": 3,
+                      "insignias": [],
+                      "nombres": "Ana Condori Rojas",
+                      "puntos": 0
+                    }
+                  ]
+                },
+                "examples": {
+                  "apiEstudianteGetByGrado OK": {
+                    "value": [
+                      {
+                        "grado": 1,
+                        "id": 3,
+                        "insignias": [],
+                        "nombres": "Ana Condori Rojas",
+                        "puntos": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      },
+      "post": {
+        "summary": "apiEstudianteInsert",
+        "description": "apiEstudianteInsert",
+        "operationId": "apiestudianteinsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiestudianteinsertRequest"
+              },
+              "examples": {
+                "apiEstudianteInsert": {
+                  "value": {
+                    "contrasena": "123456",
+                    "grado": 2,
+                    "nombres": "Pedro Mamani"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "apiEstudianteInsert OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiestudianteinsertResponse"
+                },
+                "examples": {
+                  "apiEstudianteInsert OK": {
+                    "value": {
+                      "grado": 1,
+                      "id": 3,
+                      "insignias": [],
+                      "nombres": "Ana Condori Rojas",
+                      "puntos": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {}
+        ]
+      }
+    },
+    "/api/estudiantes/{id}": {
+      "get": {
+        "summary": "apiEstudianteGetById",
+        "description": "apiEstudianteGetById",
+        "operationId": "apiestudiantegetbyid",
+        "responses": {
+          "200": {
+            "description": "apiEstudianteGetById OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiestudiantegetbyidResponse"
+                },
+                "examples": {
+                  "apiEstudianteGetById OK": {
+                    "value": {
+                      "grado": 1,
+                      "id": 3,
+                      "insignias": [],
+                      "nombres": "Ana Condori Rojas",
+                      "puntos": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "3"
+          }
+        }
+      ]
+    },
+    "/api/estudiantes/{id}/resultados": {
+      "get": {
+        "summary": "apiEstudianteResultadoGetAll",
+        "description": "apiEstudianteResultadoGetAll",
+        "operationId": "apiestudianteresultadogetall",
+        "responses": {
+          "200": {
+            "description": "apiEstudianteResultadoGetAll OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "desglose": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "correctas": {
+                              "type": "number",
+                              "example": 2
+                            },
+                            "pendientes": {
+                              "type": "number",
+                              "example": 0
+                            },
+                            "tipo": {
+                              "type": "string",
+                              "example": "LITERAL"
+                            },
+                            "total": {
+                              "type": "number",
+                              "example": 2
+                            }
+                          }
+                        },
+                        "example": [
+                          {
+                            "correctas": 2,
+                            "pendientes": 0,
+                            "tipo": "LITERAL",
+                            "total": 2
+                          },
+                          {
+                            "correctas": 1,
+                            "pendientes": 0,
+                            "tipo": "INFERENCIAL",
+                            "total": 2
+                          },
+                          {
+                            "correctas": 0,
+                            "pendientes": 1,
+                            "tipo": "CRITICA",
+                            "total": 2
+                          }
+                        ]
+                      },
+                      "estudianteId": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-02T10:00:00"
+                      },
+                      "id": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "insigniasNuevas": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "codigo": {
+                              "type": "string",
+                              "example": "PRIMERA"
+                            },
+                            "descripcion": {
+                              "type": "string",
+                              "example": "Completaste tu primera lectura"
+                            },
+                            "icono": {
+                              "type": "string",
+                              "example": "star"
+                            },
+                            "nombre": {
+                              "type": "string",
+                              "example": "Primera lectura"
+                            }
+                          }
+                        },
+                        "example": [
+                          {
+                            "codigo": "PRIMERA",
+                            "descripcion": "Completaste tu primera lectura",
+                            "icono": "star",
+                            "nombre": "Primera lectura"
+                          }
+                        ]
+                      },
+                      "lecturaId": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "lecturaTitulo": {
+                        "type": "string",
+                        "example": "Ejemplo"
+                      },
+                      "nota": {
+                        "type": "number",
+                        "example": 15
+                      },
+                      "puntosGanados": {
+                        "type": "number",
+                        "example": 10
+                      },
+                      "retroalimentacion": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "example": "Buen trabajo en preguntas literales"
+                        },
+                        "example": [
+                          "Buen trabajo en preguntas literales"
+                        ]
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "desglose": [
+                        {
+                          "correctas": 2,
+                          "pendientes": 0,
+                          "tipo": "LITERAL",
+                          "total": 2
+                        },
+                        {
+                          "correctas": 1,
+                          "pendientes": 0,
+                          "tipo": "INFERENCIAL",
+                          "total": 2
+                        },
+                        {
+                          "correctas": 0,
+                          "pendientes": 1,
+                          "tipo": "CRITICA",
+                          "total": 2
+                        }
+                      ],
+                      "estudianteId": 3,
+                      "fecha": "2026-12-02T10:00:00",
+                      "id": 1,
+                      "insigniasNuevas": [
+                        {
+                          "codigo": "PRIMERA",
+                          "descripcion": "Completaste tu primera lectura",
+                          "icono": "star",
+                          "nombre": "Primera lectura"
+                        }
+                      ],
+                      "lecturaId": 1,
+                      "lecturaTitulo": "Ejemplo",
+                      "nota": 15,
+                      "puntosGanados": 10,
+                      "retroalimentacion": [
+                        "Buen trabajo en preguntas literales"
+                      ]
+                    }
+                  ]
+                },
+                "examples": {
+                  "apiEstudianteResultadoGetAll OK": {
+                    "value": [
+                      {
+                        "desglose": [
+                          {
+                            "correctas": 2,
+                            "pendientes": 0,
+                            "tipo": "LITERAL",
+                            "total": 2
+                          },
+                          {
+                            "correctas": 1,
+                            "pendientes": 0,
+                            "tipo": "INFERENCIAL",
+                            "total": 2
+                          },
+                          {
+                            "correctas": 0,
+                            "pendientes": 1,
+                            "tipo": "CRITICA",
+                            "total": 2
+                          }
+                        ],
+                        "estudianteId": 3,
+                        "fecha": "2026-12-02T10:00:00",
+                        "id": 1,
+                        "insigniasNuevas": [
+                          {
+                            "codigo": "PRIMERA",
+                            "descripcion": "Completaste tu primera lectura",
+                            "icono": "star",
+                            "nombre": "Primera lectura"
+                          }
+                        ],
+                        "lecturaId": 1,
+                        "lecturaTitulo": "Ejemplo",
+                        "nota": 15,
+                        "puntosGanados": 10,
+                        "retroalimentacion": [
+                          "Buen trabajo en preguntas literales"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "3"
+          }
+        }
+      ]
+    },
+    "/api/lecturas": {
+      "get": {
+        "summary": "apiLecturaGetAll",
+        "description": "apiLecturaGetAll",
+        "operationId": "apilecturagetall",
+        "parameters": [
+          {
+            "name": "grado",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "3"
+            }
+          },
+          {
+            "name": "area",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "naturaleza"
+            }
+          },
+          {
+            "name": "dificultad",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "INTERMEDIA"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "apiLecturaGetAll OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "area": {
+                        "type": "string",
+                        "example": "Cultura y naturaleza"
+                      },
+                      "dificultad": {
+                        "type": "string",
+                        "example": "INTERMEDIA"
+                      },
+                      "grado": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "id": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "preguntas": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "enunciado": {
+                              "type": "string",
+                              "example": "¿En qué región se desarrolla la lectura?"
+                            },
+                            "id": {
+                              "type": "number",
+                              "example": 1
+                            },
+                            "opciones": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "example": "Apurímac"
+                              },
+                              "example": [
+                                "Apurímac",
+                                "Piura",
+                                "Loreto",
+                                "Tacna"
+                              ]
+                            },
+                            "respuestaCorrecta": {
+                              "type": "number",
+                              "example": 0
+                            },
+                            "tipo": {
+                              "type": "string",
+                              "example": "LITERAL"
+                            }
+                          }
+                        },
+                        "example": [
+                          {
+                            "enunciado": "¿En qué región se desarrolla la lectura?",
+                            "id": 1,
+                            "opciones": [
+                              "Apurímac",
+                              "Piura",
+                              "Loreto",
+                              "Tacna"
+                            ],
+                            "respuestaCorrecta": 0,
+                            "tipo": "LITERAL"
+                          },
+                          {
+                            "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                            "id": 2,
+                            "opciones": [
+                              "Poliniza los cultivos",
+                              "Ayuda a limpiar el ambiente",
+                              "Construye refugios para peces",
+                              "Dispersa semillas de cactus"
+                            ],
+                            "respuestaCorrecta": 1,
+                            "tipo": "LITERAL"
+                          },
+                          {
+                            "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                            "id": 3,
+                            "opciones": [
+                              "Porque duerme mientras vuela",
+                              "Porque aprovecha las corrientes de aire",
+                              "Porque se sujeta de las nubes",
+                              "Porque vuela siempre cuesta abajo"
+                            ],
+                            "respuestaCorrecta": 1,
+                            "tipo": "INFERENCIAL"
+                          },
+                          {
+                            "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                            "id": 4,
+                            "opciones": [
+                              "Buscaba acercarse a los nidos",
+                              "Tenia un proposito de observacion y cuidado",
+                              "Era una competencia de vuelo",
+                              "Queria capturar un condor"
+                            ],
+                            "respuestaCorrecta": 1,
+                            "tipo": "INFERENCIAL"
+                          },
+                          {
+                            "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                            "id": 5,
+                            "opciones": [],
+                            "tipo": "CRITICA"
+                          },
+                          {
+                            "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                            "id": 6,
+                            "opciones": [],
+                            "tipo": "CRITICA"
+                          }
+                        ]
+                      },
+                      "texto": {
+                        "type": "string",
+                        "example": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven."
+                      },
+                      "titulo": {
+                        "type": "string",
+                        "example": "El cóndor de Apurímac"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "area": "Cultura y naturaleza",
+                      "dificultad": "INTERMEDIA",
+                      "grado": 3,
+                      "id": 1,
+                      "preguntas": [
+                        {
+                          "enunciado": "¿En qué región se desarrolla la lectura?",
+                          "id": 1,
+                          "opciones": [
+                            "Apurímac",
+                            "Piura",
+                            "Loreto",
+                            "Tacna"
+                          ],
+                          "respuestaCorrecta": 0,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                          "id": 2,
+                          "opciones": [
+                            "Poliniza los cultivos",
+                            "Ayuda a limpiar el ambiente",
+                            "Construye refugios para peces",
+                            "Dispersa semillas de cactus"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                          "id": 3,
+                          "opciones": [
+                            "Porque duerme mientras vuela",
+                            "Porque aprovecha las corrientes de aire",
+                            "Porque se sujeta de las nubes",
+                            "Porque vuela siempre cuesta abajo"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                          "id": 4,
+                          "opciones": [
+                            "Buscaba acercarse a los nidos",
+                            "Tenia un proposito de observacion y cuidado",
+                            "Era una competencia de vuelo",
+                            "Queria capturar un condor"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                          "id": 5,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        },
+                        {
+                          "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                          "id": 6,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        }
+                      ],
+                      "texto": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.",
+                      "titulo": "El cóndor de Apurímac"
+                    }
+                  ]
+                },
+                "examples": {
+                  "apiLecturaGetAll OK": {
+                    "value": [
+                      {
+                        "area": "Cultura y naturaleza",
+                        "dificultad": "INTERMEDIA",
+                        "grado": 3,
+                        "id": 1,
+                        "preguntas": [
+                          {
+                            "enunciado": "¿En qué región se desarrolla la lectura?",
+                            "id": 1,
+                            "opciones": [
+                              "Apurímac",
+                              "Piura",
+                              "Loreto",
+                              "Tacna"
+                            ],
+                            "respuestaCorrecta": 0,
+                            "tipo": "LITERAL"
+                          },
+                          {
+                            "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                            "id": 2,
+                            "opciones": [
+                              "Poliniza los cultivos",
+                              "Ayuda a limpiar el ambiente",
+                              "Construye refugios para peces",
+                              "Dispersa semillas de cactus"
+                            ],
+                            "respuestaCorrecta": 1,
+                            "tipo": "LITERAL"
+                          },
+                          {
+                            "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                            "id": 3,
+                            "opciones": [
+                              "Porque duerme mientras vuela",
+                              "Porque aprovecha las corrientes de aire",
+                              "Porque se sujeta de las nubes",
+                              "Porque vuela siempre cuesta abajo"
+                            ],
+                            "respuestaCorrecta": 1,
+                            "tipo": "INFERENCIAL"
+                          },
+                          {
+                            "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                            "id": 4,
+                            "opciones": [
+                              "Buscaba acercarse a los nidos",
+                              "Tenia un proposito de observacion y cuidado",
+                              "Era una competencia de vuelo",
+                              "Queria capturar un condor"
+                            ],
+                            "respuestaCorrecta": 1,
+                            "tipo": "INFERENCIAL"
+                          },
+                          {
+                            "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                            "id": 5,
+                            "opciones": [],
+                            "tipo": "CRITICA"
+                          },
+                          {
+                            "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                            "id": 6,
+                            "opciones": [],
+                            "tipo": "CRITICA"
+                          }
+                        ],
+                        "texto": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.",
+                        "titulo": "El cóndor de Apurímac"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "apiLecturaInsert",
+        "description": "apiLecturaInsert",
+        "operationId": "apilecturainsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApilecturainsertRequest"
+              },
+              "examples": {
+                "apiLecturaInsert": {
+                  "value": {
+                    "area": "Cuentos",
+                    "dificultad": "BASICA",
+                    "grado": 3,
+                    "preguntas": [
+                      {
+                        "enunciado": "¿Qué quería hacer el zorro?",
+                        "opciones": [
+                          "Nadar",
+                          "Volar",
+                          "Correr",
+                          "Dormir"
+                        ],
+                        "respuestaCorrecta": 1,
+                        "tipo": "LITERAL"
+                      },
+                      {
+                        "enunciado": "¿Por qué el zorro envidiaba al cóndor?",
+                        "opciones": [
+                          "Porque era grande",
+                          "Porque podía volar",
+                          "Porque comía mucho",
+                          "Porque cantaba"
+                        ],
+                        "respuestaCorrecta": 1,
+                        "tipo": "INFERENCIAL"
+                      },
+                      {
+                        "enunciado": "¿Qué opinas de la actitud del zorro?",
+                        "opciones": [],
+                        "respuestaCorrecta": null,
+                        "tipo": "CRITICA"
+                      }
+                    ],
+                    "texto": "Había una vez un zorro que quería volar como el cóndor...",
+                    "titulo": "El zorro y el cóndor"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "apiLecturaInsert OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApilecturainsertResponse"
+                },
+                "examples": {
+                  "apiLecturaInsert OK": {
+                    "value": {
+                      "area": "Cultura y naturaleza",
+                      "dificultad": "INTERMEDIA",
+                      "grado": 3,
+                      "id": 1,
+                      "preguntas": [
+                        {
+                          "enunciado": "¿En qué región se desarrolla la lectura?",
+                          "id": 1,
+                          "opciones": [
+                            "Apurímac",
+                            "Piura",
+                            "Loreto",
+                            "Tacna"
+                          ],
+                          "respuestaCorrecta": 0,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                          "id": 2,
+                          "opciones": [
+                            "Poliniza los cultivos",
+                            "Ayuda a limpiar el ambiente",
+                            "Construye refugios para peces",
+                            "Dispersa semillas de cactus"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                          "id": 3,
+                          "opciones": [
+                            "Porque duerme mientras vuela",
+                            "Porque aprovecha las corrientes de aire",
+                            "Porque se sujeta de las nubes",
+                            "Porque vuela siempre cuesta abajo"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                          "id": 4,
+                          "opciones": [
+                            "Buscaba acercarse a los nidos",
+                            "Tenia un proposito de observacion y cuidado",
+                            "Era una competencia de vuelo",
+                            "Queria capturar un condor"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                          "id": 5,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        },
+                        {
+                          "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                          "id": 6,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        }
+                      ],
+                      "texto": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.",
+                      "titulo": "El cóndor de Apurímac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/lecturas/{id}": {
+      "get": {
+        "summary": "apiLecturaGetById",
+        "description": "apiLecturaGetById",
+        "operationId": "apilecturagetbyid",
+        "responses": {
+          "200": {
+            "description": "apiLecturaGetById OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApilecturagetbyidResponse"
+                },
+                "examples": {
+                  "apiLecturaGetById OK": {
+                    "value": {
+                      "area": "Cultura y naturaleza",
+                      "dificultad": "INTERMEDIA",
+                      "grado": 3,
+                      "id": 1,
+                      "preguntas": [
+                        {
+                          "enunciado": "¿En qué región se desarrolla la lectura?",
+                          "id": 1,
+                          "opciones": [
+                            "Apurímac",
+                            "Piura",
+                            "Loreto",
+                            "Tacna"
+                          ],
+                          "respuestaCorrecta": 0,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                          "id": 2,
+                          "opciones": [
+                            "Poliniza los cultivos",
+                            "Ayuda a limpiar el ambiente",
+                            "Construye refugios para peces",
+                            "Dispersa semillas de cactus"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                          "id": 3,
+                          "opciones": [
+                            "Porque duerme mientras vuela",
+                            "Porque aprovecha las corrientes de aire",
+                            "Porque se sujeta de las nubes",
+                            "Porque vuela siempre cuesta abajo"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                          "id": 4,
+                          "opciones": [
+                            "Buscaba acercarse a los nidos",
+                            "Tenia un proposito de observacion y cuidado",
+                            "Era una competencia de vuelo",
+                            "Queria capturar un condor"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                          "id": 5,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        },
+                        {
+                          "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                          "id": 6,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        }
+                      ],
+                      "texto": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.",
+                      "titulo": "El cóndor de Apurímac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "apiLecturaUpdate",
+        "description": "apiLecturaUpdate",
+        "operationId": "apilecturaupdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApilecturaupdateRequest"
+              },
+              "examples": {
+                "apiLecturaUpdate": {
+                  "value": {
+                    "area": "Cuentos",
+                    "dificultad": "BASICA",
+                    "grado": 3,
+                    "preguntas": [
+                      {
+                        "enunciado": "¿Qué quería hacer el zorro?",
+                        "opciones": [
+                          "Nadar",
+                          "Volar",
+                          "Correr",
+                          "Dormir"
+                        ],
+                        "respuestaCorrecta": 1,
+                        "tipo": "LITERAL"
+                      },
+                      {
+                        "enunciado": "¿Por qué el zorro envidiaba al cóndor?",
+                        "opciones": [
+                          "Porque era grande",
+                          "Porque podía volar",
+                          "Porque comía mucho",
+                          "Porque cantaba"
+                        ],
+                        "respuestaCorrecta": 1,
+                        "tipo": "INFERENCIAL"
+                      },
+                      {
+                        "enunciado": "¿Qué opinas de la actitud del zorro?",
+                        "opciones": [],
+                        "respuestaCorrecta": null,
+                        "tipo": "CRITICA"
+                      }
+                    ],
+                    "texto": "Había una vez un zorro que quería volar como el cóndor...",
+                    "titulo": "El zorro y el cóndor"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "apiLecturaUpdate OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApilecturaupdateResponse"
+                },
+                "examples": {
+                  "apiLecturaUpdate OK": {
+                    "value": {
+                      "area": "Cultura y naturaleza",
+                      "dificultad": "INTERMEDIA",
+                      "grado": 3,
+                      "id": 1,
+                      "preguntas": [
+                        {
+                          "enunciado": "¿En qué región se desarrolla la lectura?",
+                          "id": 1,
+                          "opciones": [
+                            "Apurímac",
+                            "Piura",
+                            "Loreto",
+                            "Tacna"
+                          ],
+                          "respuestaCorrecta": 0,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                          "id": 2,
+                          "opciones": [
+                            "Poliniza los cultivos",
+                            "Ayuda a limpiar el ambiente",
+                            "Construye refugios para peces",
+                            "Dispersa semillas de cactus"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "LITERAL"
+                        },
+                        {
+                          "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                          "id": 3,
+                          "opciones": [
+                            "Porque duerme mientras vuela",
+                            "Porque aprovecha las corrientes de aire",
+                            "Porque se sujeta de las nubes",
+                            "Porque vuela siempre cuesta abajo"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                          "id": 4,
+                          "opciones": [
+                            "Buscaba acercarse a los nidos",
+                            "Tenia un proposito de observacion y cuidado",
+                            "Era una competencia de vuelo",
+                            "Queria capturar un condor"
+                          ],
+                          "respuestaCorrecta": 1,
+                          "tipo": "INFERENCIAL"
+                        },
+                        {
+                          "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                          "id": 5,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        },
+                        {
+                          "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                          "id": 6,
+                          "opciones": [],
+                          "tipo": "CRITICA"
+                        }
+                      ],
+                      "texto": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.",
+                      "titulo": "El cóndor de Apurímac"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "apiLecturaDelete",
+        "description": "apiLecturaDelete",
+        "operationId": "apilecturadelete",
+        "responses": {
+          "204": {
+            "description": "apiLecturaDelete OK",
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "apiLecturaDelete OK": {
+                    "value": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "1"
+          }
+        }
+      ]
+    },
+    "/api/evaluaciones": {
+      "post": {
+        "summary": "apiEvaluacionInsert",
+        "description": "apiEvaluacionInsert",
+        "operationId": "apievaluacioninsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApievaluacioninsertRequest"
+              },
+              "examples": {
+                "apiEvaluacionInsert": {
+                  "value": {
+                    "estudianteId": 3,
+                    "lecturaId": 1,
+                    "respuestas": [
+                      {
+                        "opcion": 1,
+                        "preguntaId": 1,
+                        "texto": null
+                      },
+                      {
+                        "opcion": 0,
+                        "preguntaId": 2,
+                        "texto": null
+                      },
+                      {
+                        "opcion": null,
+                        "preguntaId": 3,
+                        "texto": "Creo que el zorro debió aceptarse como es."
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "apiEvaluacionInsert OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApievaluacioninsertResponse"
+                },
+                "examples": {
+                  "apiEvaluacionInsert OK": {
+                    "value": {
+                      "desglose": [
+                        {
+                          "correctas": 2,
+                          "pendientes": 0,
+                          "tipo": "LITERAL",
+                          "total": 2
+                        },
+                        {
+                          "correctas": 1,
+                          "pendientes": 0,
+                          "tipo": "INFERENCIAL",
+                          "total": 2
+                        },
+                        {
+                          "correctas": 0,
+                          "pendientes": 1,
+                          "tipo": "CRITICA",
+                          "total": 2
+                        }
+                      ],
+                      "estudianteId": 3,
+                      "fecha": "2026-12-02T10:00:00",
+                      "id": 1,
+                      "insigniasNuevas": [
+                        {
+                          "codigo": "PRIMERA",
+                          "descripcion": "Completaste tu primera lectura",
+                          "icono": "star",
+                          "nombre": "Primera lectura"
+                        }
+                      ],
+                      "lecturaId": 1,
+                      "lecturaTitulo": "Ejemplo",
+                      "nota": 15,
+                      "puntosGanados": 10,
+                      "retroalimentacion": [
+                        "Buen trabajo en preguntas literales"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/evaluaciones/{id}": {
+      "get": {
+        "summary": "apiEvaluacionGetById",
+        "description": "apiEvaluacionGetById",
+        "operationId": "apievaluaciongetbyid",
+        "responses": {
+          "200": {
+            "description": "apiEvaluacionGetById OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApievaluaciongetbyidResponse"
+                },
+                "examples": {
+                  "apiEvaluacionGetById OK": {
+                    "value": {
+                      "desglose": [
+                        {
+                          "correctas": 2,
+                          "pendientes": 0,
+                          "tipo": "LITERAL",
+                          "total": 2
+                        },
+                        {
+                          "correctas": 1,
+                          "pendientes": 0,
+                          "tipo": "INFERENCIAL",
+                          "total": 2
+                        },
+                        {
+                          "correctas": 0,
+                          "pendientes": 1,
+                          "tipo": "CRITICA",
+                          "total": 2
+                        }
+                      ],
+                      "estudianteId": 3,
+                      "fecha": "2026-12-02T10:00:00",
+                      "id": 1,
+                      "insigniasNuevas": [
+                        {
+                          "codigo": "PRIMERA",
+                          "descripcion": "Completaste tu primera lectura",
+                          "icono": "star",
+                          "nombre": "Primera lectura"
+                        }
+                      ],
+                      "lecturaId": 1,
+                      "lecturaTitulo": "Ejemplo",
+                      "nota": 15,
+                      "puntosGanados": 10,
+                      "retroalimentacion": [
+                        "Buen trabajo en preguntas literales"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "1"
+          }
+        }
+      ]
+    },
+    "/api/evaluaciones/criticas/pendientes": {
+      "get": {
+        "summary": "apiEvaluacionCriticaPendienteGetAll",
+        "description": "apiEvaluacionCriticaPendienteGetAll",
+        "operationId": "apievaluacioncriticapendientegetall",
+        "responses": {
+          "200": {
+            "description": "apiEvaluacionCriticaPendienteGetAll OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {},
+                  "example": []
+                },
+                "examples": {
+                  "apiEvaluacionCriticaPendienteGetAll OK": {
+                    "value": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/evaluaciones/criticas/{id}": {
+      "put": {
+        "summary": "apiEvaluacionCriticaUpdate",
+        "description": "apiEvaluacionCriticaUpdate",
+        "operationId": "apievaluacioncriticaupdate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApievaluacioncriticaupdateRequest"
+              },
+              "examples": {
+                "apiEvaluacionCriticaUpdate": {
+                  "value": {
+                    "comentario": "Buena reflexión",
+                    "puntaje": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "apiEvaluacionCriticaUpdate OK",
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "apiEvaluacionCriticaUpdate OK": {
+                    "value": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "1"
+          }
+        }
+      ]
+    },
+    "/api/lecturas-orales": {
+      "post": {
+        "summary": "apiLecturaOralInsert",
+        "description": "apiLecturaOralInsert",
+        "operationId": "apilecturaoralinsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApilecturaoralinsertRequest"
+              },
+              "examples": {
+                "apiLecturaOralInsert": {
+                  "value": {
+                    "aproximadas": 12,
+                    "correctas": 100,
+                    "duracionSegundos": 90,
+                    "estudianteId": 3,
+                    "lecturaId": 1,
+                    "omitidas": 8,
+                    "palabrasTotal": 120
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "apiLecturaOralInsert OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApilecturaoralinsertResponse"
+                },
+                "examples": {
+                  "apiLecturaOralInsert OK": {
+                    "value": {
+                      "aproximadas": 12,
+                      "correctas": 100,
+                      "duracionSegundos": 90,
+                      "estudianteId": 3,
+                      "fecha": "2026-12-02T10:00:00",
+                      "id": 1,
+                      "lecturaId": 1,
+                      "lecturaTitulo": "Ejemplo",
+                      "omitidas": 8,
+                      "palabrasPorMinuto": 80,
+                      "palabrasTotal": 120,
+                      "precision": 88.3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/estudiantes/{id}/lecturas-orales": {
+      "get": {
+        "summary": "apiLecturaOralGetByEstudiante",
+        "description": "apiLecturaOralGetByEstudiante",
+        "operationId": "apilecturaoralgetbyestudiante",
+        "responses": {
+          "200": {
+            "description": "apiLecturaOralGetByEstudiante OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "aproximadas": {
+                        "type": "number",
+                        "example": 12
+                      },
+                      "correctas": {
+                        "type": "number",
+                        "example": 100
+                      },
+                      "duracionSegundos": {
+                        "type": "number",
+                        "example": 90
+                      },
+                      "estudianteId": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-02T10:00:00"
+                      },
+                      "id": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "lecturaId": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "lecturaTitulo": {
+                        "type": "string",
+                        "example": "Ejemplo"
+                      },
+                      "omitidas": {
+                        "type": "number",
+                        "example": 8
+                      },
+                      "palabrasPorMinuto": {
+                        "type": "number",
+                        "example": 80
+                      },
+                      "palabrasTotal": {
+                        "type": "number",
+                        "example": 120
+                      },
+                      "precision": {
+                        "type": "number",
+                        "example": 88.3
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "aproximadas": 12,
+                      "correctas": 100,
+                      "duracionSegundos": 90,
+                      "estudianteId": 3,
+                      "fecha": "2026-12-02T10:00:00",
+                      "id": 1,
+                      "lecturaId": 1,
+                      "lecturaTitulo": "Ejemplo",
+                      "omitidas": 8,
+                      "palabrasPorMinuto": 80,
+                      "palabrasTotal": 120,
+                      "precision": 88.3
+                    }
+                  ]
+                },
+                "examples": {
+                  "apiLecturaOralGetByEstudiante OK": {
+                    "value": [
+                      {
+                        "aproximadas": 12,
+                        "correctas": 100,
+                        "duracionSegundos": 90,
+                        "estudianteId": 3,
+                        "fecha": "2026-12-02T10:00:00",
+                        "id": 1,
+                        "lecturaId": 1,
+                        "lecturaTitulo": "Ejemplo",
+                        "omitidas": 8,
+                        "palabrasPorMinuto": 80,
+                        "palabrasTotal": 120,
+                        "precision": 88.3
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "3"
+          }
+        }
+      ]
+    },
+    "/api/reportes": {
+      "get": {
+        "summary": "apiReporteGet",
+        "description": "apiReporteGet",
+        "operationId": "apireporteget",
+        "parameters": [
+          {
+            "name": "grado",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "3"
+            }
+          },
+          {
+            "name": "lecturaId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "1"
+            }
+          },
+          {
+            "name": "estudianteId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "4"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "apiReporteGet OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApireportegetResponse"
+                },
+                "examples": {
+                  "apiReporteGet OK": {
+                    "value": {
+                      "dificultadPredominante": "MEDIA",
+                      "evaluacionesPendientes": 0,
+                      "grado": 3,
+                      "lecturasPorDificultad": {
+                        "ALTA": 0,
+                        "BAJA": 0,
+                        "MEDIA": 1
+                      },
+                      "promedioVigesimal": 0,
+                      "totalEvaluaciones": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/reportes/seguimiento": {
+      "get": {
+        "summary": "apiReporteSeguimientoGetAll",
+        "description": "apiReporteSeguimientoGetAll",
+        "operationId": "apireporteseguimientogetall",
+        "responses": {
+          "200": {
+            "description": "apiReporteSeguimientoGetAll OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "desglose": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "correctas": {
+                              "type": "number",
+                              "example": 0
+                            },
+                            "pendientes": {
+                              "type": "number",
+                              "example": 0
+                            },
+                            "tipo": {
+                              "type": "string",
+                              "example": "LITERAL"
+                            },
+                            "total": {
+                              "type": "number",
+                              "example": 0
+                            }
+                          }
+                        },
+                        "example": [
+                          {
+                            "correctas": 0,
+                            "pendientes": 0,
+                            "tipo": "LITERAL",
+                            "total": 0
+                          },
+                          {
+                            "correctas": 0,
+                            "pendientes": 0,
+                            "tipo": "INFERENCIAL",
+                            "total": 0
+                          },
+                          {
+                            "correctas": 0,
+                            "pendientes": 0,
+                            "tipo": "CRITICA",
+                            "total": 0
+                          }
+                        ]
+                      },
+                      "estudianteId": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "estudianteNombre": {
+                        "type": "string",
+                        "example": "Ana Condori Rojas"
+                      },
+                      "grado": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "lecturasCompletadas": {
+                        "type": "number",
+                        "example": 0
+                      },
+                      "lecturasOrales": {
+                        "type": "number",
+                        "example": 0
+                      },
+                      "promedio": {
+                        "type": "number",
+                        "example": 0
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "desglose": [
+                        {
+                          "correctas": 0,
+                          "pendientes": 0,
+                          "tipo": "LITERAL",
+                          "total": 0
+                        },
+                        {
+                          "correctas": 0,
+                          "pendientes": 0,
+                          "tipo": "INFERENCIAL",
+                          "total": 0
+                        },
+                        {
+                          "correctas": 0,
+                          "pendientes": 0,
+                          "tipo": "CRITICA",
+                          "total": 0
+                        }
+                      ],
+                      "estudianteId": 3,
+                      "estudianteNombre": "Ana Condori Rojas",
+                      "grado": 1,
+                      "lecturasCompletadas": 0,
+                      "lecturasOrales": 0,
+                      "promedio": 0
+                    }
+                  ]
+                },
+                "examples": {
+                  "apiReporteSeguimientoGetAll OK": {
+                    "value": [
+                      {
+                        "desglose": [
+                          {
+                            "correctas": 0,
+                            "pendientes": 0,
+                            "tipo": "LITERAL",
+                            "total": 0
+                          },
+                          {
+                            "correctas": 0,
+                            "pendientes": 0,
+                            "tipo": "INFERENCIAL",
+                            "total": 0
+                          },
+                          {
+                            "correctas": 0,
+                            "pendientes": 0,
+                            "tipo": "CRITICA",
+                            "total": 0
+                          }
+                        ],
+                        "estudianteId": 3,
+                        "estudianteNombre": "Ana Condori Rojas",
+                        "grado": 1,
+                        "lecturasCompletadas": 0,
+                        "lecturasOrales": 0,
+                        "promedio": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/resumen": {
+      "get": {
+        "summary": "apiAdminResumenGet",
+        "description": "apiAdminResumenGet",
+        "operationId": "apiadminresumenget",
+        "responses": {
+          "200": {
+            "description": "apiAdminResumenGet OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiadminresumengetResponse"
+                },
+                "examples": {
+                  "apiAdminResumenGet OK": {
+                    "value": {
+                      "docentes": 1,
+                      "estudiantes": 4,
+                      "estudiantesPorGrado": [
+                        {
+                          "estudiantes": 1,
+                          "grado": 1
+                        },
+                        {
+                          "estudiantes": 0,
+                          "grado": 2
+                        },
+                        {
+                          "estudiantes": 1,
+                          "grado": 3
+                        },
+                        {
+                          "estudiantes": 0,
+                          "grado": 4
+                        },
+                        {
+                          "estudiantes": 2,
+                          "grado": 5
+                        }
+                      ],
+                      "evaluaciones": 0,
+                      "evaluacionesPendientes": 0,
+                      "lecturas": 2,
+                      "promedioGeneral": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/usuarios": {
+      "get": {
+        "summary": "apiAdminUsuarioGetAll",
+        "description": "apiAdminUsuarioGetAll",
+        "operationId": "apiadminusuariogetall",
+        "responses": {
+          "200": {
+            "description": "apiAdminUsuarioGetAll OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "activo": {
+                        "type": "boolean",
+                        "example": true
+                      },
+                      "evaluaciones": {
+                        "type": "number",
+                        "example": 0
+                      },
+                      "fechaCreacion": {
+                        "type": "string",
+                        "example": "2026-11-26T04:13:38"
+                      },
+                      "grado": {
+                        "type": "number",
+                        "example": 1
+                      },
+                      "id": {
+                        "type": "number",
+                        "example": 3
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "example": "Ana Condori Rojas"
+                      },
+                      "puntos": {
+                        "type": "number",
+                        "example": 0
+                      },
+                      "rol": {
+                        "type": "string",
+                        "example": "ESTUDIANTE"
+                      },
+                      "usuario": {
+                        "type": "string",
+                        "example": "estudiante.1"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "activo": true,
+                      "evaluaciones": 0,
+                      "fechaCreacion": "2026-11-26T04:13:38",
+                      "grado": 1,
+                      "id": 3,
+                      "nombre": "Ana Condori Rojas",
+                      "puntos": 0,
+                      "rol": "ESTUDIANTE",
+                      "usuario": "estudiante.1"
+                    }
+                  ]
+                },
+                "examples": {
+                  "apiAdminUsuarioGetAll OK": {
+                    "value": [
+                      {
+                        "activo": true,
+                        "evaluaciones": 0,
+                        "fechaCreacion": "2026-11-26T04:13:38",
+                        "grado": 1,
+                        "id": 3,
+                        "nombre": "Ana Condori Rojas",
+                        "puntos": 0,
+                        "rol": "ESTUDIANTE",
+                        "usuario": "estudiante.1"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/docentes": {
+      "post": {
+        "summary": "apiAdminDocenteInsert",
+        "description": "apiAdminDocenteInsert",
+        "operationId": "apiadmindocenteinsert",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiadmindocenteinsertRequest"
+              },
+              "examples": {
+                "apiAdminDocenteInsert": {
+                  "value": {
+                    "apellidos": "Huamán Rojas",
+                    "contrasena": "123456",
+                    "nombres": "Carlos",
+                    "usuario": "docente.nuevo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "apiAdminDocenteInsert OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiadmindocenteinsertResponse"
+                },
+                "examples": {
+                  "apiAdminDocenteInsert OK": {
+                    "value": {
+                      "activo": true,
+                      "evaluaciones": 0,
+                      "fechaCreacion": "2026-11-26T04:13:38",
+                      "grado": 1,
+                      "id": 3,
+                      "nombre": "Ana Condori Rojas",
+                      "puntos": 0,
+                      "rol": "ESTUDIANTE",
+                      "usuario": "estudiante.1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/usuarios/{id}/contrasena": {
+      "put": {
+        "summary": "apiAdminUsuarioUpdateContrasena",
+        "description": "apiAdminUsuarioUpdateContrasena",
+        "operationId": "apiadminusuarioupdatecontrasena",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiadminusuarioupdatecontrasenaRequest"
+              },
+              "examples": {
+                "apiAdminUsuarioUpdateContrasena": {
+                  "value": {
+                    "contrasena": "nueva123"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "apiAdminUsuarioUpdateContrasena OK",
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "apiAdminUsuarioUpdateContrasena OK": {
+                    "value": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "2"
+          }
+        }
+      ]
+    },
+    "/api/admin/usuarios/{id}/estado": {
+      "put": {
+        "summary": "apiAdminUsuarioUpdateEstado",
+        "description": "apiAdminUsuarioUpdateEstado",
+        "operationId": "apiadminusuarioupdateestado",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiadminusuarioupdateestadoRequest"
+              },
+              "examples": {
+                "apiAdminUsuarioUpdateEstado": {
+                  "value": {
+                    "activo": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "apiAdminUsuarioUpdateEstado OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiadminusuarioupdateestadoResponse"
+                },
+                "examples": {
+                  "apiAdminUsuarioUpdateEstado OK": {
+                    "value": {
+                      "activo": true,
+                      "evaluaciones": 0,
+                      "fechaCreacion": "2026-11-26T04:13:38",
+                      "grado": 1,
+                      "id": 3,
+                      "nombre": "Ana Condori Rojas",
+                      "puntos": 0,
+                      "rol": "ESTUDIANTE",
+                      "usuario": "estudiante.1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "example": "2"
+          }
+        }
+      ]
+    },
+    "/api/admin/respaldo": {
+      "get": {
+        "summary": "apiAdminRespaldoGet",
+        "description": "apiAdminRespaldoGet",
+        "operationId": "apiadminrespaldoget",
+        "responses": {
+          "200": {
+            "description": "apiAdminRespaldoGet OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiadminrespaldogetResponse"
+                },
+                "examples": {
+                  "apiAdminRespaldoGet OK": {
+                    "value": {
+                      "generado": "2026-12-02T10:00:00",
+                      "tablas": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ApiauthdocenteloginRequest": {
+        "type": "object",
+        "properties": {
+          "contrasena": {
+            "type": "string",
+            "example": "123456"
+          },
+          "usuario": {
+            "type": "string",
+            "example": "admin"
+          }
+        }
+      },
+      "ApiauthdocenteloginResponse": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Rosa Quispe Huamán"
+          },
+          "rol": {
+            "type": "string",
+            "example": "DOCENTE"
+          },
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiJ9.ejemplo.firma"
+          },
+          "usuarioId": {
+            "type": "number",
+            "example": 2
+          }
+        }
+      },
+      "ApiauthestudianteloginRequest": {
+        "type": "object",
+        "properties": {
+          "contrasena": {
+            "type": "string",
+            "example": "123456"
+          },
+          "estudianteId": {
+            "type": "number",
+            "example": 3
+          }
+        }
+      },
+      "ApiauthestudianteloginResponse": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "Ana Condori Rojas"
+          },
+          "rol": {
+            "type": "string",
+            "example": "ESTUDIANTE"
+          },
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiJ9.ejemplo.firma"
+          },
+          "usuarioId": {
+            "type": "number",
+            "example": 3
+          }
+        }
+      },
+      "ApiestudianteinsertRequest": {
+        "type": "object",
+        "properties": {
+          "contrasena": {
+            "type": "string",
+            "example": "123456"
+          },
+          "grado": {
+            "type": "number",
+            "example": 2
+          },
+          "nombres": {
+            "type": "string",
+            "example": "Pedro Mamani"
+          }
+        }
+      },
+      "ApiestudianteinsertResponse": {
+        "type": "object",
+        "properties": {
+          "grado": {
+            "type": "number",
+            "example": 1
+          },
+          "id": {
+            "type": "number",
+            "example": 3
+          },
+          "insignias": {
+            "type": "array",
+            "items": {},
+            "example": []
+          },
+          "nombres": {
+            "type": "string",
+            "example": "Ana Condori Rojas"
+          },
+          "puntos": {
+            "type": "number",
+            "example": 0
+          }
+        }
+      },
+      "ApiestudiantegetbyidResponse": {
+        "type": "object",
+        "properties": {
+          "grado": {
+            "type": "number",
+            "example": 1
+          },
+          "id": {
+            "type": "number",
+            "example": 3
+          },
+          "insignias": {
+            "type": "array",
+            "items": {},
+            "example": []
+          },
+          "nombres": {
+            "type": "string",
+            "example": "Ana Condori Rojas"
+          },
+          "puntos": {
+            "type": "number",
+            "example": 0
+          }
+        }
+      },
+      "ApilecturainsertRequest": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "example": "Cuentos"
+          },
+          "dificultad": {
+            "type": "string",
+            "example": "BASICA"
+          },
+          "grado": {
+            "type": "number",
+            "example": 3
+          },
+          "preguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enunciado": {
+                  "type": "string",
+                  "example": "¿Qué quería hacer el zorro?"
+                },
+                "opciones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "Nadar"
+                  },
+                  "example": [
+                    "Nadar",
+                    "Volar",
+                    "Correr",
+                    "Dormir"
+                  ]
+                },
+                "respuestaCorrecta": {
+                  "type": "number",
+                  "nullable": true,
+                  "example": 1
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                }
+              }
+            },
+            "example": [
+              {
+                "enunciado": "¿Qué quería hacer el zorro?",
+                "opciones": [
+                  "Nadar",
+                  "Volar",
+                  "Correr",
+                  "Dormir"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Por qué el zorro envidiaba al cóndor?",
+                "opciones": [
+                  "Porque era grande",
+                  "Porque podía volar",
+                  "Porque comía mucho",
+                  "Porque cantaba"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué opinas de la actitud del zorro?",
+                "opciones": [],
+                "respuestaCorrecta": null,
+                "tipo": "CRITICA"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "example": "Había una vez un zorro que quería volar como el cóndor..."
+          },
+          "titulo": {
+            "type": "string",
+            "example": "El zorro y el cóndor"
+          }
+        }
+      },
+      "ApilecturainsertResponse": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "example": "Cultura y naturaleza"
+          },
+          "dificultad": {
+            "type": "string",
+            "example": "INTERMEDIA"
+          },
+          "grado": {
+            "type": "number",
+            "example": 3
+          },
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "preguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enunciado": {
+                  "type": "string",
+                  "example": "¿En qué región se desarrolla la lectura?"
+                },
+                "id": {
+                  "type": "number",
+                  "example": 1
+                },
+                "opciones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "Apurímac"
+                  },
+                  "example": [
+                    "Apurímac",
+                    "Piura",
+                    "Loreto",
+                    "Tacna"
+                  ]
+                },
+                "respuestaCorrecta": {
+                  "type": "number",
+                  "example": 0
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                }
+              }
+            },
+            "example": [
+              {
+                "enunciado": "¿En qué región se desarrolla la lectura?",
+                "id": 1,
+                "opciones": [
+                  "Apurímac",
+                  "Piura",
+                  "Loreto",
+                  "Tacna"
+                ],
+                "respuestaCorrecta": 0,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                "id": 2,
+                "opciones": [
+                  "Poliniza los cultivos",
+                  "Ayuda a limpiar el ambiente",
+                  "Construye refugios para peces",
+                  "Dispersa semillas de cactus"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                "id": 3,
+                "opciones": [
+                  "Porque duerme mientras vuela",
+                  "Porque aprovecha las corrientes de aire",
+                  "Porque se sujeta de las nubes",
+                  "Porque vuela siempre cuesta abajo"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                "id": 4,
+                "opciones": [
+                  "Buscaba acercarse a los nidos",
+                  "Tenia un proposito de observacion y cuidado",
+                  "Era una competencia de vuelo",
+                  "Queria capturar un condor"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                "id": 5,
+                "opciones": [],
+                "tipo": "CRITICA"
+              },
+              {
+                "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                "id": 6,
+                "opciones": [],
+                "tipo": "CRITICA"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "example": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven."
+          },
+          "titulo": {
+            "type": "string",
+            "example": "El cóndor de Apurímac"
+          }
+        }
+      },
+      "ApilecturagetbyidResponse": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "example": "Cultura y naturaleza"
+          },
+          "dificultad": {
+            "type": "string",
+            "example": "INTERMEDIA"
+          },
+          "grado": {
+            "type": "number",
+            "example": 3
+          },
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "preguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enunciado": {
+                  "type": "string",
+                  "example": "¿En qué región se desarrolla la lectura?"
+                },
+                "id": {
+                  "type": "number",
+                  "example": 1
+                },
+                "opciones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "Apurímac"
+                  },
+                  "example": [
+                    "Apurímac",
+                    "Piura",
+                    "Loreto",
+                    "Tacna"
+                  ]
+                },
+                "respuestaCorrecta": {
+                  "type": "number",
+                  "example": 0
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                }
+              }
+            },
+            "example": [
+              {
+                "enunciado": "¿En qué región se desarrolla la lectura?",
+                "id": 1,
+                "opciones": [
+                  "Apurímac",
+                  "Piura",
+                  "Loreto",
+                  "Tacna"
+                ],
+                "respuestaCorrecta": 0,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                "id": 2,
+                "opciones": [
+                  "Poliniza los cultivos",
+                  "Ayuda a limpiar el ambiente",
+                  "Construye refugios para peces",
+                  "Dispersa semillas de cactus"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                "id": 3,
+                "opciones": [
+                  "Porque duerme mientras vuela",
+                  "Porque aprovecha las corrientes de aire",
+                  "Porque se sujeta de las nubes",
+                  "Porque vuela siempre cuesta abajo"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                "id": 4,
+                "opciones": [
+                  "Buscaba acercarse a los nidos",
+                  "Tenia un proposito de observacion y cuidado",
+                  "Era una competencia de vuelo",
+                  "Queria capturar un condor"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                "id": 5,
+                "opciones": [],
+                "tipo": "CRITICA"
+              },
+              {
+                "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                "id": 6,
+                "opciones": [],
+                "tipo": "CRITICA"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "example": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven."
+          },
+          "titulo": {
+            "type": "string",
+            "example": "El cóndor de Apurímac"
+          }
+        }
+      },
+      "ApilecturaupdateRequest": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "example": "Cuentos"
+          },
+          "dificultad": {
+            "type": "string",
+            "example": "BASICA"
+          },
+          "grado": {
+            "type": "number",
+            "example": 3
+          },
+          "preguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enunciado": {
+                  "type": "string",
+                  "example": "¿Qué quería hacer el zorro?"
+                },
+                "opciones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "Nadar"
+                  },
+                  "example": [
+                    "Nadar",
+                    "Volar",
+                    "Correr",
+                    "Dormir"
+                  ]
+                },
+                "respuestaCorrecta": {
+                  "type": "number",
+                  "nullable": true,
+                  "example": 1
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                }
+              }
+            },
+            "example": [
+              {
+                "enunciado": "¿Qué quería hacer el zorro?",
+                "opciones": [
+                  "Nadar",
+                  "Volar",
+                  "Correr",
+                  "Dormir"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Por qué el zorro envidiaba al cóndor?",
+                "opciones": [
+                  "Porque era grande",
+                  "Porque podía volar",
+                  "Porque comía mucho",
+                  "Porque cantaba"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué opinas de la actitud del zorro?",
+                "opciones": [],
+                "respuestaCorrecta": null,
+                "tipo": "CRITICA"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "example": "Había una vez un zorro que quería volar como el cóndor..."
+          },
+          "titulo": {
+            "type": "string",
+            "example": "El zorro y el cóndor"
+          }
+        }
+      },
+      "ApilecturaupdateResponse": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "example": "Cultura y naturaleza"
+          },
+          "dificultad": {
+            "type": "string",
+            "example": "INTERMEDIA"
+          },
+          "grado": {
+            "type": "number",
+            "example": 3
+          },
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "preguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enunciado": {
+                  "type": "string",
+                  "example": "¿En qué región se desarrolla la lectura?"
+                },
+                "id": {
+                  "type": "number",
+                  "example": 1
+                },
+                "opciones": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "example": "Apurímac"
+                  },
+                  "example": [
+                    "Apurímac",
+                    "Piura",
+                    "Loreto",
+                    "Tacna"
+                  ]
+                },
+                "respuestaCorrecta": {
+                  "type": "number",
+                  "example": 0
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                }
+              }
+            },
+            "example": [
+              {
+                "enunciado": "¿En qué región se desarrolla la lectura?",
+                "id": 1,
+                "opciones": [
+                  "Apurímac",
+                  "Piura",
+                  "Loreto",
+                  "Tacna"
+                ],
+                "respuestaCorrecta": 0,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Qué función cumple el cóndor en el ecosistema?",
+                "id": 2,
+                "opciones": [
+                  "Poliniza los cultivos",
+                  "Ayuda a limpiar el ambiente",
+                  "Construye refugios para peces",
+                  "Dispersa semillas de cactus"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "LITERAL"
+              },
+              {
+                "enunciado": "¿Por qué el cóndor puede planear durante horas sin aletear constantemente?",
+                "id": 3,
+                "opciones": [
+                  "Porque duerme mientras vuela",
+                  "Porque aprovecha las corrientes de aire",
+                  "Porque se sujeta de las nubes",
+                  "Porque vuela siempre cuesta abajo"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué se puede inferir sobre la salida organizada por la profesora Elena?",
+                "id": 4,
+                "opciones": [
+                  "Buscaba acercarse a los nidos",
+                  "Tenia un proposito de observacion y cuidado",
+                  "Era una competencia de vuelo",
+                  "Queria capturar un condor"
+                ],
+                "respuestaCorrecta": 1,
+                "tipo": "INFERENCIAL"
+              },
+              {
+                "enunciado": "¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.",
+                "id": 5,
+                "opciones": [],
+                "tipo": "CRITICA"
+              },
+              {
+                "enunciado": "¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.",
+                "id": 6,
+                "opciones": [],
+                "tipo": "CRITICA"
+              }
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "example": "En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\n\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\n\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven."
+          },
+          "titulo": {
+            "type": "string",
+            "example": "El cóndor de Apurímac"
+          }
+        }
+      },
+      "ApievaluacioninsertRequest": {
+        "type": "object",
+        "properties": {
+          "estudianteId": {
+            "type": "number",
+            "example": 3
+          },
+          "lecturaId": {
+            "type": "number",
+            "example": 1
+          },
+          "respuestas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "opcion": {
+                  "type": "number",
+                  "nullable": true,
+                  "example": 1
+                },
+                "preguntaId": {
+                  "type": "number",
+                  "example": 1
+                },
+                "texto": {
+                  "type": "string",
+                  "nullable": true,
+                  "example": null
+                }
+              }
+            },
+            "example": [
+              {
+                "opcion": 1,
+                "preguntaId": 1,
+                "texto": null
+              },
+              {
+                "opcion": 0,
+                "preguntaId": 2,
+                "texto": null
+              },
+              {
+                "opcion": null,
+                "preguntaId": 3,
+                "texto": "Creo que el zorro debió aceptarse como es."
+              }
+            ]
+          }
+        }
+      },
+      "ApievaluacioninsertResponse": {
+        "type": "object",
+        "properties": {
+          "desglose": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "correctas": {
+                  "type": "number",
+                  "example": 2
+                },
+                "pendientes": {
+                  "type": "number",
+                  "example": 0
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                },
+                "total": {
+                  "type": "number",
+                  "example": 2
+                }
+              }
+            },
+            "example": [
+              {
+                "correctas": 2,
+                "pendientes": 0,
+                "tipo": "LITERAL",
+                "total": 2
+              },
+              {
+                "correctas": 1,
+                "pendientes": 0,
+                "tipo": "INFERENCIAL",
+                "total": 2
+              },
+              {
+                "correctas": 0,
+                "pendientes": 1,
+                "tipo": "CRITICA",
+                "total": 2
+              }
+            ]
+          },
+          "estudianteId": {
+            "type": "number",
+            "example": 3
+          },
+          "fecha": {
+            "type": "string",
+            "example": "2026-12-02T10:00:00"
+          },
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "insigniasNuevas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "codigo": {
+                  "type": "string",
+                  "example": "PRIMERA"
+                },
+                "descripcion": {
+                  "type": "string",
+                  "example": "Completaste tu primera lectura"
+                },
+                "icono": {
+                  "type": "string",
+                  "example": "star"
+                },
+                "nombre": {
+                  "type": "string",
+                  "example": "Primera lectura"
+                }
+              }
+            },
+            "example": [
+              {
+                "codigo": "PRIMERA",
+                "descripcion": "Completaste tu primera lectura",
+                "icono": "star",
+                "nombre": "Primera lectura"
+              }
+            ]
+          },
+          "lecturaId": {
+            "type": "number",
+            "example": 1
+          },
+          "lecturaTitulo": {
+            "type": "string",
+            "example": "Ejemplo"
+          },
+          "nota": {
+            "type": "number",
+            "example": 15
+          },
+          "puntosGanados": {
+            "type": "number",
+            "example": 10
+          },
+          "retroalimentacion": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "Buen trabajo en preguntas literales"
+            },
+            "example": [
+              "Buen trabajo en preguntas literales"
+            ]
+          }
+        }
+      },
+      "ApievaluaciongetbyidResponse": {
+        "type": "object",
+        "properties": {
+          "desglose": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "correctas": {
+                  "type": "number",
+                  "example": 2
+                },
+                "pendientes": {
+                  "type": "number",
+                  "example": 0
+                },
+                "tipo": {
+                  "type": "string",
+                  "example": "LITERAL"
+                },
+                "total": {
+                  "type": "number",
+                  "example": 2
+                }
+              }
+            },
+            "example": [
+              {
+                "correctas": 2,
+                "pendientes": 0,
+                "tipo": "LITERAL",
+                "total": 2
+              },
+              {
+                "correctas": 1,
+                "pendientes": 0,
+                "tipo": "INFERENCIAL",
+                "total": 2
+              },
+              {
+                "correctas": 0,
+                "pendientes": 1,
+                "tipo": "CRITICA",
+                "total": 2
+              }
+            ]
+          },
+          "estudianteId": {
+            "type": "number",
+            "example": 3
+          },
+          "fecha": {
+            "type": "string",
+            "example": "2026-12-02T10:00:00"
+          },
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "insigniasNuevas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "codigo": {
+                  "type": "string",
+                  "example": "PRIMERA"
+                },
+                "descripcion": {
+                  "type": "string",
+                  "example": "Completaste tu primera lectura"
+                },
+                "icono": {
+                  "type": "string",
+                  "example": "star"
+                },
+                "nombre": {
+                  "type": "string",
+                  "example": "Primera lectura"
+                }
+              }
+            },
+            "example": [
+              {
+                "codigo": "PRIMERA",
+                "descripcion": "Completaste tu primera lectura",
+                "icono": "star",
+                "nombre": "Primera lectura"
+              }
+            ]
+          },
+          "lecturaId": {
+            "type": "number",
+            "example": 1
+          },
+          "lecturaTitulo": {
+            "type": "string",
+            "example": "Ejemplo"
+          },
+          "nota": {
+            "type": "number",
+            "example": 15
+          },
+          "puntosGanados": {
+            "type": "number",
+            "example": 10
+          },
+          "retroalimentacion": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "Buen trabajo en preguntas literales"
+            },
+            "example": [
+              "Buen trabajo en preguntas literales"
+            ]
+          }
+        }
+      },
+      "ApievaluacioncriticaupdateRequest": {
+        "type": "object",
+        "properties": {
+          "comentario": {
+            "type": "string",
+            "example": "Buena reflexión"
+          },
+          "puntaje": {
+            "type": "number",
+            "example": 1
+          }
+        }
+      },
+      "ApilecturaoralinsertRequest": {
+        "type": "object",
+        "properties": {
+          "aproximadas": {
+            "type": "number",
+            "example": 12
+          },
+          "correctas": {
+            "type": "number",
+            "example": 100
+          },
+          "duracionSegundos": {
+            "type": "number",
+            "example": 90
+          },
+          "estudianteId": {
+            "type": "number",
+            "example": 3
+          },
+          "lecturaId": {
+            "type": "number",
+            "example": 1
+          },
+          "omitidas": {
+            "type": "number",
+            "example": 8
+          },
+          "palabrasTotal": {
+            "type": "number",
+            "example": 120
+          }
+        }
+      },
+      "ApilecturaoralinsertResponse": {
+        "type": "object",
+        "properties": {
+          "aproximadas": {
+            "type": "number",
+            "example": 12
+          },
+          "correctas": {
+            "type": "number",
+            "example": 100
+          },
+          "duracionSegundos": {
+            "type": "number",
+            "example": 90
+          },
+          "estudianteId": {
+            "type": "number",
+            "example": 3
+          },
+          "fecha": {
+            "type": "string",
+            "example": "2026-12-02T10:00:00"
+          },
+          "id": {
+            "type": "number",
+            "example": 1
+          },
+          "lecturaId": {
+            "type": "number",
+            "example": 1
+          },
+          "lecturaTitulo": {
+            "type": "string",
+            "example": "Ejemplo"
+          },
+          "omitidas": {
+            "type": "number",
+            "example": 8
+          },
+          "palabrasPorMinuto": {
+            "type": "number",
+            "example": 80
+          },
+          "palabrasTotal": {
+            "type": "number",
+            "example": 120
+          },
+          "precision": {
+            "type": "number",
+            "example": 88.3
+          }
+        }
+      },
+      "ApireportegetResponse": {
+        "type": "object",
+        "properties": {
+          "dificultadPredominante": {
+            "type": "string",
+            "example": "MEDIA"
+          },
+          "evaluacionesPendientes": {
+            "type": "number",
+            "example": 0
+          },
+          "grado": {
+            "type": "number",
+            "example": 3
+          },
+          "lecturasPorDificultad": {
+            "type": "object",
+            "properties": {
+              "ALTA": {
+                "type": "number",
+                "example": 0
+              },
+              "BAJA": {
+                "type": "number",
+                "example": 0
+              },
+              "MEDIA": {
+                "type": "number",
+                "example": 1
+              }
+            }
+          },
+          "promedioVigesimal": {
+            "type": "number",
+            "example": 0
+          },
+          "totalEvaluaciones": {
+            "type": "number",
+            "example": 0
+          }
+        }
+      },
+      "ApiadminresumengetResponse": {
+        "type": "object",
+        "properties": {
+          "docentes": {
+            "type": "number",
+            "example": 1
+          },
+          "estudiantes": {
+            "type": "number",
+            "example": 4
+          },
+          "estudiantesPorGrado": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "estudiantes": {
+                  "type": "number",
+                  "example": 1
+                },
+                "grado": {
+                  "type": "number",
+                  "example": 1
+                }
+              }
+            },
+            "example": [
+              {
+                "estudiantes": 1,
+                "grado": 1
+              },
+              {
+                "estudiantes": 0,
+                "grado": 2
+              },
+              {
+                "estudiantes": 1,
+                "grado": 3
+              },
+              {
+                "estudiantes": 0,
+                "grado": 4
+              },
+              {
+                "estudiantes": 2,
+                "grado": 5
+              }
+            ]
+          },
+          "evaluaciones": {
+            "type": "number",
+            "example": 0
+          },
+          "evaluacionesPendientes": {
+            "type": "number",
+            "example": 0
+          },
+          "lecturas": {
+            "type": "number",
+            "example": 2
+          },
+          "promedioGeneral": {
+            "type": "number",
+            "example": 0
+          }
+        }
+      },
+      "ApiadmindocenteinsertRequest": {
+        "type": "object",
+        "properties": {
+          "apellidos": {
+            "type": "string",
+            "example": "Huamán Rojas"
+          },
+          "contrasena": {
+            "type": "string",
+            "example": "123456"
+          },
+          "nombres": {
+            "type": "string",
+            "example": "Carlos"
+          },
+          "usuario": {
+            "type": "string",
+            "example": "docente.nuevo"
+          }
+        }
+      },
+      "ApiadmindocenteinsertResponse": {
+        "type": "object",
+        "properties": {
+          "activo": {
+            "type": "boolean",
+            "example": true
+          },
+          "evaluaciones": {
+            "type": "number",
+            "example": 0
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "example": "2026-11-26T04:13:38"
+          },
+          "grado": {
+            "type": "number",
+            "example": 1
+          },
+          "id": {
+            "type": "number",
+            "example": 3
+          },
+          "nombre": {
+            "type": "string",
+            "example": "Ana Condori Rojas"
+          },
+          "puntos": {
+            "type": "number",
+            "example": 0
+          },
+          "rol": {
+            "type": "string",
+            "example": "ESTUDIANTE"
+          },
+          "usuario": {
+            "type": "string",
+            "example": "estudiante.1"
+          }
+        }
+      },
+      "ApiadminusuarioupdatecontrasenaRequest": {
+        "type": "object",
+        "properties": {
+          "contrasena": {
+            "type": "string",
+            "example": "nueva123"
+          }
+        }
+      },
+      "ApiadminusuarioupdateestadoRequest": {
+        "type": "object",
+        "properties": {
+          "activo": {
+            "type": "boolean",
+            "example": true
+          }
+        }
+      },
+      "ApiadminusuarioupdateestadoResponse": {
+        "type": "object",
+        "properties": {
+          "activo": {
+            "type": "boolean",
+            "example": true
+          },
+          "evaluaciones": {
+            "type": "number",
+            "example": 0
+          },
+          "fechaCreacion": {
+            "type": "string",
+            "example": "2026-11-26T04:13:38"
+          },
+          "grado": {
+            "type": "number",
+            "example": 1
+          },
+          "id": {
+            "type": "number",
+            "example": 3
+          },
+          "nombre": {
+            "type": "string",
+            "example": "Ana Condori Rojas"
+          },
+          "puntos": {
+            "type": "number",
+            "example": 0
+          },
+          "rol": {
+            "type": "string",
+            "example": "ESTUDIANTE"
+          },
+          "usuario": {
+            "type": "string",
+            "example": "estudiante.1"
+          }
+        }
+      },
+      "ApiadminrespaldogetResponse": {
+        "type": "object",
+        "properties": {
+          "generado": {
+            "type": "string",
+            "example": "2026-12-02T10:00:00"
+          },
+          "tablas": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}

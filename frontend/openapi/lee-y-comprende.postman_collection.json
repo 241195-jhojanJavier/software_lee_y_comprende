@@ -1,0 +1,1322 @@
+{
+  "info": {
+    "name": "LeeYComprende",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "apiAuthDocenteLogin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/docente/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "docente",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"docente.demo\",\n  \"contrasena\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "apiAuthDocenteLogin OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\": \"eyJhbGciOiJIUzI1NiJ9.ejemplo.firma\", \"rol\": \"DOCENTE\", \"nombre\": \"Rosa Quispe Huamán\", \"usuarioId\": 2}"
+        }
+      ]
+    },
+    {
+      "name": "apiAuthAdminLogin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/docente/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "docente",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"admin\",\n  \"contrasena\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "apiAuthAdminLogin OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\": \"eyJhbGciOiJIUzI1NiJ9.ejemplo.firma\", \"rol\": \"ADMINISTRADOR\", \"nombre\": \"Administración Lee y Comprende\", \"usuarioId\": 1}"
+        }
+      ]
+    },
+    {
+      "name": "apiAuthEstudianteLogin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/estudiante/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "estudiante",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estudianteId\": 3,\n  \"contrasena\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "apiAuthEstudianteLogin OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"token\": \"eyJhbGciOiJIUzI1NiJ9.ejemplo.firma\", \"rol\": \"ESTUDIANTE\", \"nombre\": \"Ana Condori Rojas\", \"usuarioId\": 3}"
+        }
+      ]
+    },
+    {
+      "name": "apiEstudianteGetByGrado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/estudiantes?grado=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estudiantes"
+          ],
+          "query": [
+            {
+              "key": "grado",
+              "value": "1"
+            }
+          ]
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "apiEstudianteGetByGrado OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"id\": 3, \"nombres\": \"Ana Condori Rojas\", \"grado\": 1, \"puntos\": 0, \"insignias\": []}]"
+        }
+      ]
+    },
+    {
+      "name": "apiEstudianteInsert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/estudiantes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estudiantes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombres\": \"Pedro Mamani\",\n  \"grado\": 2,\n  \"contrasena\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "apiEstudianteInsert OK",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 3, \"nombres\": \"Ana Condori Rojas\", \"grado\": 1, \"puntos\": 0, \"insignias\": []}"
+        }
+      ]
+    },
+    {
+      "name": "apiEstudianteGetById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/estudiantes/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estudiantes",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "3"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiEstudianteGetById OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 3, \"nombres\": \"Ana Condori Rojas\", \"grado\": 1, \"puntos\": 0, \"insignias\": []}"
+        }
+      ]
+    },
+    {
+      "name": "apiEstudianteResultadoGetAll",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/estudiantes/:id/resultados",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estudiantes",
+            ":id",
+            "resultados"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "3"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiEstudianteResultadoGetAll OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"id\": 1, \"lecturaId\": 1, \"lecturaTitulo\": \"Ejemplo\", \"estudianteId\": 3, \"nota\": 15, \"desglose\": [{\"tipo\": \"LITERAL\", \"correctas\": 2.0, \"total\": 2, \"pendientes\": 0}, {\"tipo\": \"INFERENCIAL\", \"correctas\": 1.0, \"total\": 2, \"pendientes\": 0}, {\"tipo\": \"CRITICA\", \"correctas\": 0.0, \"total\": 2, \"pendientes\": 1}], \"retroalimentacion\": [\"Buen trabajo en preguntas literales\"], \"puntosGanados\": 10, \"insigniasNuevas\": [{\"codigo\": \"PRIMERA\", \"nombre\": \"Primera lectura\", \"descripcion\": \"Completaste tu primera lectura\", \"icono\": \"star\"}], \"fecha\": \"2026-12-02T10:00:00\"}]"
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaGetAll",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/lecturas?grado=3&area=naturaleza&dificultad=INTERMEDIA",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lecturas"
+          ],
+          "query": [
+            {
+              "key": "grado",
+              "value": "3"
+            },
+            {
+              "key": "area",
+              "value": "naturaleza"
+            },
+            {
+              "key": "dificultad",
+              "value": "INTERMEDIA"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaGetAll OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"id\": 1, \"titulo\": \"El cóndor de Apurímac\", \"area\": \"Cultura y naturaleza\", \"dificultad\": \"INTERMEDIA\", \"grado\": 3, \"texto\": \"En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\\n\\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\\n\\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.\", \"preguntas\": [{\"id\": 1, \"tipo\": \"LITERAL\", \"enunciado\": \"¿En qué región se desarrolla la lectura?\", \"opciones\": [\"Apurímac\", \"Piura\", \"Loreto\", \"Tacna\"], \"respuestaCorrecta\": 0}, {\"id\": 2, \"tipo\": \"LITERAL\", \"enunciado\": \"¿Qué función cumple el cóndor en el ecosistema?\", \"opciones\": [\"Poliniza los cultivos\", \"Ayuda a limpiar el ambiente\", \"Construye refugios para peces\", \"Dispersa semillas de cactus\"], \"respuestaCorrecta\": 1}, {\"id\": 3, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Por qué el cóndor puede planear durante horas sin aletear constantemente?\", \"opciones\": [\"Porque duerme mientras vuela\", \"Porque aprovecha las corrientes de aire\", \"Porque se sujeta de las nubes\", \"Porque vuela siempre cuesta abajo\"], \"respuestaCorrecta\": 1}, {\"id\": 4, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Qué se puede inferir sobre la salida organizada por la profesora Elena?\", \"opciones\": [\"Buscaba acercarse a los nidos\", \"Tenia un proposito de observacion y cuidado\", \"Era una competencia de vuelo\", \"Queria capturar un condor\"], \"respuestaCorrecta\": 1}, {\"id\": 5, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.\", \"opciones\": []}, {\"id\": 6, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.\", \"opciones\": []}]}]"
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaGetById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/lecturas/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lecturas",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaGetById OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 1, \"titulo\": \"El cóndor de Apurímac\", \"area\": \"Cultura y naturaleza\", \"dificultad\": \"INTERMEDIA\", \"grado\": 3, \"texto\": \"En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\\n\\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\\n\\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.\", \"preguntas\": [{\"id\": 1, \"tipo\": \"LITERAL\", \"enunciado\": \"¿En qué región se desarrolla la lectura?\", \"opciones\": [\"Apurímac\", \"Piura\", \"Loreto\", \"Tacna\"], \"respuestaCorrecta\": 0}, {\"id\": 2, \"tipo\": \"LITERAL\", \"enunciado\": \"¿Qué función cumple el cóndor en el ecosistema?\", \"opciones\": [\"Poliniza los cultivos\", \"Ayuda a limpiar el ambiente\", \"Construye refugios para peces\", \"Dispersa semillas de cactus\"], \"respuestaCorrecta\": 1}, {\"id\": 3, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Por qué el cóndor puede planear durante horas sin aletear constantemente?\", \"opciones\": [\"Porque duerme mientras vuela\", \"Porque aprovecha las corrientes de aire\", \"Porque se sujeta de las nubes\", \"Porque vuela siempre cuesta abajo\"], \"respuestaCorrecta\": 1}, {\"id\": 4, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Qué se puede inferir sobre la salida organizada por la profesora Elena?\", \"opciones\": [\"Buscaba acercarse a los nidos\", \"Tenia un proposito de observacion y cuidado\", \"Era una competencia de vuelo\", \"Queria capturar un condor\"], \"respuestaCorrecta\": 1}, {\"id\": 5, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.\", \"opciones\": []}, {\"id\": 6, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.\", \"opciones\": []}]}"
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaInsert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lecturas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lecturas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"El zorro y el cóndor\",\n  \"area\": \"Cuentos\",\n  \"dificultad\": \"BASICA\",\n  \"grado\": 3,\n  \"texto\": \"Había una vez un zorro que quería volar como el cóndor...\",\n  \"preguntas\": [\n    {\n      \"tipo\": \"LITERAL\",\n      \"enunciado\": \"¿Qué quería hacer el zorro?\",\n      \"opciones\": [\n        \"Nadar\",\n        \"Volar\",\n        \"Correr\",\n        \"Dormir\"\n      ],\n      \"respuestaCorrecta\": 1\n    },\n    {\n      \"tipo\": \"INFERENCIAL\",\n      \"enunciado\": \"¿Por qué el zorro envidiaba al cóndor?\",\n      \"opciones\": [\n        \"Porque era grande\",\n        \"Porque podía volar\",\n        \"Porque comía mucho\",\n        \"Porque cantaba\"\n      ],\n      \"respuestaCorrecta\": 1\n    },\n    {\n      \"tipo\": \"CRITICA\",\n      \"enunciado\": \"¿Qué opinas de la actitud del zorro?\",\n      \"opciones\": [],\n      \"respuestaCorrecta\": null\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaInsert OK",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 1, \"titulo\": \"El cóndor de Apurímac\", \"area\": \"Cultura y naturaleza\", \"dificultad\": \"INTERMEDIA\", \"grado\": 3, \"texto\": \"En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\\n\\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\\n\\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.\", \"preguntas\": [{\"id\": 1, \"tipo\": \"LITERAL\", \"enunciado\": \"¿En qué región se desarrolla la lectura?\", \"opciones\": [\"Apurímac\", \"Piura\", \"Loreto\", \"Tacna\"], \"respuestaCorrecta\": 0}, {\"id\": 2, \"tipo\": \"LITERAL\", \"enunciado\": \"¿Qué función cumple el cóndor en el ecosistema?\", \"opciones\": [\"Poliniza los cultivos\", \"Ayuda a limpiar el ambiente\", \"Construye refugios para peces\", \"Dispersa semillas de cactus\"], \"respuestaCorrecta\": 1}, {\"id\": 3, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Por qué el cóndor puede planear durante horas sin aletear constantemente?\", \"opciones\": [\"Porque duerme mientras vuela\", \"Porque aprovecha las corrientes de aire\", \"Porque se sujeta de las nubes\", \"Porque vuela siempre cuesta abajo\"], \"respuestaCorrecta\": 1}, {\"id\": 4, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Qué se puede inferir sobre la salida organizada por la profesora Elena?\", \"opciones\": [\"Buscaba acercarse a los nidos\", \"Tenia un proposito de observacion y cuidado\", \"Era una competencia de vuelo\", \"Queria capturar un condor\"], \"respuestaCorrecta\": 1}, {\"id\": 5, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.\", \"opciones\": []}, {\"id\": 6, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.\", \"opciones\": []}]}"
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaUpdate",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lecturas/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lecturas",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"El zorro y el cóndor\",\n  \"area\": \"Cuentos\",\n  \"dificultad\": \"BASICA\",\n  \"grado\": 3,\n  \"texto\": \"Había una vez un zorro que quería volar como el cóndor...\",\n  \"preguntas\": [\n    {\n      \"tipo\": \"LITERAL\",\n      \"enunciado\": \"¿Qué quería hacer el zorro?\",\n      \"opciones\": [\n        \"Nadar\",\n        \"Volar\",\n        \"Correr\",\n        \"Dormir\"\n      ],\n      \"respuestaCorrecta\": 1\n    },\n    {\n      \"tipo\": \"INFERENCIAL\",\n      \"enunciado\": \"¿Por qué el zorro envidiaba al cóndor?\",\n      \"opciones\": [\n        \"Porque era grande\",\n        \"Porque podía volar\",\n        \"Porque comía mucho\",\n        \"Porque cantaba\"\n      ],\n      \"respuestaCorrecta\": 1\n    },\n    {\n      \"tipo\": \"CRITICA\",\n      \"enunciado\": \"¿Qué opinas de la actitud del zorro?\",\n      \"opciones\": [],\n      \"respuestaCorrecta\": null\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaUpdate OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 1, \"titulo\": \"El cóndor de Apurímac\", \"area\": \"Cultura y naturaleza\", \"dificultad\": \"INTERMEDIA\", \"grado\": 3, \"texto\": \"En las alturas de Apurímac, donde las montañas parecen tocar el cielo, vive el cóndor andino. Sus alas pueden extenderse más de tres metros y le permiten planear durante horas aprovechando las corrientes de aire. No necesita aletear constantemente: observa los valles desde lo alto y desciende cuando encuentra alimento.\\n\\nEn la comunidad de Kishuara, la profesora Elena llevó a sus estudiantes a un mirador para observar estas aves sin acercarse a sus nidos. Les explicó que el cóndor cumple una función importante en el ecosistema porque se alimenta de animales muertos y ayuda a mantener limpio el ambiente.\\n\\nLos estudiantes notaron que el ave volaba en círculos. Elena les enseñó a mirar el viento y las sombras de las montañas. Antes de regresar, el grupo acordó no dejar basura y compartir con sus familias lo aprendido. Para ellos, proteger al cóndor también significaba cuidar el lugar donde viven.\", \"preguntas\": [{\"id\": 1, \"tipo\": \"LITERAL\", \"enunciado\": \"¿En qué región se desarrolla la lectura?\", \"opciones\": [\"Apurímac\", \"Piura\", \"Loreto\", \"Tacna\"], \"respuestaCorrecta\": 0}, {\"id\": 2, \"tipo\": \"LITERAL\", \"enunciado\": \"¿Qué función cumple el cóndor en el ecosistema?\", \"opciones\": [\"Poliniza los cultivos\", \"Ayuda a limpiar el ambiente\", \"Construye refugios para peces\", \"Dispersa semillas de cactus\"], \"respuestaCorrecta\": 1}, {\"id\": 3, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Por qué el cóndor puede planear durante horas sin aletear constantemente?\", \"opciones\": [\"Porque duerme mientras vuela\", \"Porque aprovecha las corrientes de aire\", \"Porque se sujeta de las nubes\", \"Porque vuela siempre cuesta abajo\"], \"respuestaCorrecta\": 1}, {\"id\": 4, \"tipo\": \"INFERENCIAL\", \"enunciado\": \"¿Qué se puede inferir sobre la salida organizada por la profesora Elena?\", \"opciones\": [\"Buscaba acercarse a los nidos\", \"Tenia un proposito de observacion y cuidado\", \"Era una competencia de vuelo\", \"Queria capturar un condor\"], \"respuestaCorrecta\": 1}, {\"id\": 5, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Qué acciones propones para proteger al cóndor y su hábitat? Explica por qué serían útiles.\", \"opciones\": []}, {\"id\": 6, \"tipo\": \"CRITICA\", \"enunciado\": \"¿Estás de acuerdo con que los estudiantes compartan lo aprendido con sus familias? Fundamenta tu opinión con una idea del texto.\", \"opciones\": []}]}"
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaDelete",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/lecturas/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lecturas",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaDelete OK",
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "apiEvaluacionInsert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/evaluaciones",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "evaluaciones"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lecturaId\": 1,\n  \"estudianteId\": 3,\n  \"respuestas\": [\n    {\n      \"preguntaId\": 1,\n      \"opcion\": 1,\n      \"texto\": null\n    },\n    {\n      \"preguntaId\": 2,\n      \"opcion\": 0,\n      \"texto\": null\n    },\n    {\n      \"preguntaId\": 3,\n      \"opcion\": null,\n      \"texto\": \"Creo que el zorro debió aceptarse como es.\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiEvaluacionInsert OK",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 1, \"lecturaId\": 1, \"lecturaTitulo\": \"Ejemplo\", \"estudianteId\": 3, \"nota\": 15, \"desglose\": [{\"tipo\": \"LITERAL\", \"correctas\": 2.0, \"total\": 2, \"pendientes\": 0}, {\"tipo\": \"INFERENCIAL\", \"correctas\": 1.0, \"total\": 2, \"pendientes\": 0}, {\"tipo\": \"CRITICA\", \"correctas\": 0.0, \"total\": 2, \"pendientes\": 1}], \"retroalimentacion\": [\"Buen trabajo en preguntas literales\"], \"puntosGanados\": 10, \"insigniasNuevas\": [{\"codigo\": \"PRIMERA\", \"nombre\": \"Primera lectura\", \"descripcion\": \"Completaste tu primera lectura\", \"icono\": \"star\"}], \"fecha\": \"2026-12-02T10:00:00\"}"
+        }
+      ]
+    },
+    {
+      "name": "apiEvaluacionGetById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/evaluaciones/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "evaluaciones",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiEvaluacionGetById OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 1, \"lecturaId\": 1, \"lecturaTitulo\": \"Ejemplo\", \"estudianteId\": 3, \"nota\": 15, \"desglose\": [{\"tipo\": \"LITERAL\", \"correctas\": 2.0, \"total\": 2, \"pendientes\": 0}, {\"tipo\": \"INFERENCIAL\", \"correctas\": 1.0, \"total\": 2, \"pendientes\": 0}, {\"tipo\": \"CRITICA\", \"correctas\": 0.0, \"total\": 2, \"pendientes\": 1}], \"retroalimentacion\": [\"Buen trabajo en preguntas literales\"], \"puntosGanados\": 10, \"insigniasNuevas\": [{\"codigo\": \"PRIMERA\", \"nombre\": \"Primera lectura\", \"descripcion\": \"Completaste tu primera lectura\", \"icono\": \"star\"}], \"fecha\": \"2026-12-02T10:00:00\"}"
+        }
+      ]
+    },
+    {
+      "name": "apiEvaluacionCriticaPendienteGetAll",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/evaluaciones/criticas/pendientes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "evaluaciones",
+            "criticas",
+            "pendientes"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiEvaluacionCriticaPendienteGetAll OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[]"
+        }
+      ]
+    },
+    {
+      "name": "apiEvaluacionCriticaUpdate",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/evaluaciones/criticas/:id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "evaluaciones",
+            "criticas",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"puntaje\": 1,\n  \"comentario\": \"Buena reflexión\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiEvaluacionCriticaUpdate OK",
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaOralInsert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lecturas-orales",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lecturas-orales"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lecturaId\": 1,\n  \"estudianteId\": 3,\n  \"palabrasTotal\": 120,\n  \"correctas\": 100,\n  \"aproximadas\": 12,\n  \"omitidas\": 8,\n  \"duracionSegundos\": 90\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaOralInsert OK",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 1, \"lecturaId\": 1, \"lecturaTitulo\": \"Ejemplo\", \"estudianteId\": 3, \"palabrasTotal\": 120, \"correctas\": 100, \"aproximadas\": 12, \"omitidas\": 8, \"duracionSegundos\": 90, \"precision\": 88.3, \"palabrasPorMinuto\": 80, \"fecha\": \"2026-12-02T10:00:00\"}"
+        }
+      ]
+    },
+    {
+      "name": "apiLecturaOralGetByEstudiante",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/estudiantes/:id/lecturas-orales",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "estudiantes",
+            ":id",
+            "lecturas-orales"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "3"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiLecturaOralGetByEstudiante OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"id\": 1, \"lecturaId\": 1, \"lecturaTitulo\": \"Ejemplo\", \"estudianteId\": 3, \"palabrasTotal\": 120, \"correctas\": 100, \"aproximadas\": 12, \"omitidas\": 8, \"duracionSegundos\": 90, \"precision\": 88.3, \"palabrasPorMinuto\": 80, \"fecha\": \"2026-12-02T10:00:00\"}]"
+        }
+      ]
+    },
+    {
+      "name": "apiReporteGet",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reportes?grado=3&lecturaId=1&estudianteId=4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reportes"
+          ],
+          "query": [
+            {
+              "key": "grado",
+              "value": "3"
+            },
+            {
+              "key": "lecturaId",
+              "value": "1"
+            },
+            {
+              "key": "estudianteId",
+              "value": "4"
+            }
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiReporteGet OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"grado\": 3, \"totalEvaluaciones\": 0, \"evaluacionesPendientes\": 0, \"promedioVigesimal\": 0, \"dificultadPredominante\": \"MEDIA\", \"lecturasPorDificultad\": {\"BAJA\": 0, \"MEDIA\": 1, \"ALTA\": 0}}"
+        }
+      ]
+    },
+    {
+      "name": "apiReporteSeguimientoGetAll",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reportes/seguimiento",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reportes",
+            "seguimiento"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiReporteSeguimientoGetAll OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"estudianteId\": 3, \"estudianteNombre\": \"Ana Condori Rojas\", \"grado\": 1, \"lecturasCompletadas\": 0, \"promedio\": 0.0, \"desglose\": [{\"tipo\": \"LITERAL\", \"correctas\": 0.0, \"total\": 0, \"pendientes\": 0}, {\"tipo\": \"INFERENCIAL\", \"correctas\": 0.0, \"total\": 0, \"pendientes\": 0}, {\"tipo\": \"CRITICA\", \"correctas\": 0.0, \"total\": 0, \"pendientes\": 0}], \"lecturasOrales\": 0}]"
+        }
+      ]
+    },
+    {
+      "name": "apiAdminResumenGet",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/resumen",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "resumen"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiAdminResumenGet OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"estudiantes\": 4, \"docentes\": 1, \"lecturas\": 2, \"evaluaciones\": 0, \"evaluacionesPendientes\": 0, \"promedioGeneral\": 0.0, \"estudiantesPorGrado\": [{\"grado\": 1, \"estudiantes\": 1}, {\"grado\": 2, \"estudiantes\": 0}, {\"grado\": 3, \"estudiantes\": 1}, {\"grado\": 4, \"estudiantes\": 0}, {\"grado\": 5, \"estudiantes\": 2}]}"
+        }
+      ]
+    },
+    {
+      "name": "apiAdminUsuarioGetAll",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/usuarios",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "usuarios"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiAdminUsuarioGetAll OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[{\"id\": 3, \"usuario\": \"estudiante.1\", \"nombre\": \"Ana Condori Rojas\", \"rol\": \"ESTUDIANTE\", \"grado\": 1, \"activo\": true, \"puntos\": 0, \"evaluaciones\": 0, \"fechaCreacion\": \"2026-11-26T04:13:38\"}]"
+        }
+      ]
+    },
+    {
+      "name": "apiAdminDocenteInsert",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/docentes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "docentes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"usuario\": \"docente.nuevo\",\n  \"nombres\": \"Carlos\",\n  \"apellidos\": \"Huamán Rojas\",\n  \"contrasena\": \"123456\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiAdminDocenteInsert OK",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 3, \"usuario\": \"estudiante.1\", \"nombre\": \"Ana Condori Rojas\", \"rol\": \"ESTUDIANTE\", \"grado\": 1, \"activo\": true, \"puntos\": 0, \"evaluaciones\": 0, \"fechaCreacion\": \"2026-11-26T04:13:38\"}"
+        }
+      ]
+    },
+    {
+      "name": "apiAdminUsuarioUpdateContrasena",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/usuarios/:id/contrasena",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "usuarios",
+            ":id",
+            "contrasena"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "2"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contrasena\": \"nueva123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiAdminUsuarioUpdateContrasena OK",
+          "status": "No Content",
+          "code": 204,
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "apiAdminUsuarioUpdateEstado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/usuarios/:id/estado",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "usuarios",
+            ":id",
+            "estado"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "2"
+            }
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiAdminUsuarioUpdateEstado OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"id\": 3, \"usuario\": \"estudiante.1\", \"nombre\": \"Ana Condori Rojas\", \"rol\": \"ESTUDIANTE\", \"grado\": 1, \"activo\": true, \"puntos\": 0, \"evaluaciones\": 0, \"fechaCreacion\": \"2026-11-26T04:13:38\"}"
+        }
+      ]
+    },
+    {
+      "name": "apiAdminRespaldoGet",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/respaldo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "respaldo"
+          ]
+        },
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "apiAdminRespaldoGet OK",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\"generado\": \"2026-12-02T10:00:00\", \"tablas\": {}}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    }
+  ]
+}
