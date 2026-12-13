@@ -1,5 +1,7 @@
 package pe.edu.unamba.leeycomprende.controller;
 
+import org.springframework.security.access.AccessDeniedException;
+import pe.edu.unamba.leeycomprende.entity.Rol;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -41,15 +43,20 @@ public class LecturaController {
                                           @RequestParam(required = false) String area,
                                           @RequestParam(required = false) String dificultad,
                                           @AuthenticationPrincipal UserDetails usuario) {
-        // Un docente solo ve las lecturas del grado a su cargo.
-        Integer permitido = usuario instanceof Usuario u ? AlcanceDocente.gradoPermitido(u) : null;
+        // Docentes y estudiantes solo ven las lecturas de su grado.
+        Integer permitido = gradoVisible(usuario);
         return lecturaPortalService.listar(esDocente(usuario), permitido != null ? permitido : grado, area, dificultad);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtiene una lectura con sus preguntas")
     public PortalDto.Lectura obtener(@PathVariable Long id, @AuthenticationPrincipal UserDetails usuario) {
-        return lecturaPortalService.obtener(id, esDocente(usuario));
+        PortalDto.Lectura lectura = lecturaPortalService.obtener(id, esDocente(usuario));
+        Integer permitido = gradoVisible(usuario);
+        if (permitido != null && !permitido.equals(lectura.grado())) {
+            throw new AccessDeniedException("Solo puedes ver lecturas de tu grado.");
+        }
+        return lectura;
     }
 
     @PostMapping
@@ -75,6 +82,17 @@ public class LecturaController {
     @Operation(summary = "Desactiva una lectura")
     public void eliminar(@PathVariable Long id, @AuthenticationPrincipal UserDetails usuario) {
         lecturaPortalService.eliminar(id, usuario.getUsername());
+    }
+
+    /** Grado al que se limita la consulta, o null si el usuario puede ver todos. */
+    private static Integer gradoVisible(UserDetails usuario) {
+        if (!(usuario instanceof Usuario u)) {
+            return null;
+        }
+        if (u.getRol() == Rol.ESTUDIANTE) {
+            return u.getGrado() == null ? null : u.getGrado().intValue();
+        }
+        return AlcanceDocente.gradoPermitido(u);
     }
 
     /** Los estudiantes no reciben la respuesta correcta de las preguntas. */

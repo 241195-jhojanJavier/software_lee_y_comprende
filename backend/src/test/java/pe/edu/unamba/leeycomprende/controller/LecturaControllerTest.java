@@ -6,12 +6,16 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.core.userdetails.User;
+import org.springframework.security.access.AccessDeniedException;
 import pe.edu.unamba.leeycomprende.dto.portal.PortalDto;
+import pe.edu.unamba.leeycomprende.entity.Rol;
+import pe.edu.unamba.leeycomprende.testsupport.Usuarios;
 import pe.edu.unamba.leeycomprende.service.portal.LecturaPortalService;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -51,5 +55,17 @@ class LecturaControllerTest {
         verify(lecturaPortalService).crear(lectura, "docente");
         verify(lecturaPortalService).actualizar(1L, lectura, "docente");
         verify(lecturaPortalService).eliminar(1L, "docente");
+    }
+
+    @Test
+    void estudianteSoloAccedeALecturasDeSuGrado() {
+        var alumno = Usuarios.con(Rol.ESTUDIANTE, 2);
+        when(lecturaPortalService.obtener(5L, false)).thenReturn(
+                new PortalDto.Lectura(5L, "Otra", "Cuentos", "BASICA", 3, "Texto", List.of()));
+
+        controller.listar(4, null, null, alumno);
+
+        verify(lecturaPortalService).listar(false, 2, null, null);
+        assertThrows(AccessDeniedException.class, () -> controller.obtener(5L, alumno));
     }
 }
