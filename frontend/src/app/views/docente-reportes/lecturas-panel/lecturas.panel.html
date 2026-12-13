@@ -1,0 +1,213 @@
+@if (facade.formularioVisible()) {
+  <form class="tarjeta editor" [formGroup]="facade.form" (ngSubmit)="facade.guardar()">
+    <h2>{{ facade.editandoId() === null ? 'Nueva lectura' : 'Editar lectura' }}</h2>
+
+    <!-- Importar lectura -->
+    <section class="importar" aria-labelledby="importar-titulo">
+      <div class="importar__cabecera">
+        <div>
+          <h3 id="importar-titulo">📥 Importar lectura</h3>
+          <p class="texto-suave">Carga un archivo o pega el texto y el formulario se completará solo. Luego revisa y guarda.</p>
+        </div>
+        <button type="button" class="btn btn-secundario" [attr.aria-expanded]="facade.importacionAbierta()"
+          aria-controls="importar-cuerpo" (click)="facade.alternarImportacion()">
+          {{ facade.importacionAbierta() ? 'Ocultar' : 'Importar' }}
+        </button>
+      </div>
+
+      @if (facade.importacionAbierta()) {
+        <div id="importar-cuerpo" class="importar__cuerpo">
+          <label class="importar__zona" [class.importar__zona--activa]="arrastrando()"
+            (dragover)="alArrastrar($event, true)" (dragleave)="alArrastrar($event, false)" (drop)="alSoltar($event)">
+            <input #archivo type="file" class="sr-only" [accept]="facade.extensionesImportables"
+              (change)="alElegir(archivo)" />
+            <span class="importar__icono" aria-hidden="true">📄</span>
+            <strong>Arrastra un archivo aquí o haz clic para elegirlo</strong>
+            <span class="texto-suave">Formatos: .txt, .md o .json · máximo 1 MB</span>
+          </label>
+
+          <div class="importar__pegar">
+            <label for="importar-texto"><strong>…o pega el texto</strong> (desde Word, PDF o una página web)</label>
+            <textarea id="importar-texto" rows="6" [formControl]="facade.textoPegado"
+              placeholder="Título: …&#10;Grado: 3&#10;&#10;Texto de la lectura…&#10;&#10;Preguntas:&#10;[LITERAL] ¿…?&#10;a) …&#10;*b) respuesta correcta"></textarea>
+            <button type="button" class="btn btn-primario" [disabled]="!facade.textoPegado.value.trim()"
+              (click)="facade.importarTextoPegado()">Usar este texto</button>
+          </div>
+
+          <details class="importar__ayuda">
+            <summary>¿Cómo debe estar escrito el archivo?</summary>
+            <ul>
+              <li><code>Título:</code>, <code>Área:</code>, <code>Grado:</code> y <code>Dificultad:</code> al inicio (todos opcionales).</li>
+              <li>Después, <code>Texto:</code> y el contenido de la lectura. Si no hay encabezados, todo se toma como texto y la primera línea como título.</li>
+              <li>Al final, <code>Preguntas:</code> con el tipo entre corchetes: <code>[LITERAL]</code>, <code>[INFERENCIAL]</code> o <code>[CRITICA]</code>.</li>
+              <li>Las opciones van con letra (<code>a)</code>, <code>b)</code>…) y la correcta se marca con <code>*</code> delante.</li>
+              <li>También se acepta un <code>.json</code> con los campos <code>titulo</code>, <code>area</code>, <code>grado</code>, <code>dificultad</code>, <code>texto</code> y <code>preguntas</code>.</li>
+            </ul>
+            <button type="button" class="btn btn-dorado" (click)="facade.descargarPlantilla()">⬇️ Descargar plantilla</button>
+          </details>
+        </div>
+      }
+
+      @if (facade.errorImportacion(); as error) {
+        <p class="alerta-error importar__mensaje" role="alert">{{ error }}</p>
+      }
+      @if (facade.importacion(); as imp) {
+        <div class="importar__resultado importar__mensaje" role="status">
+          <p>
+            ✔ Se importó <strong>{{ imp.origen }}</strong> con {{ imp.preguntas }}
+            {{ imp.preguntas === 1 ? 'pregunta' : 'preguntas' }}.
+          </p>
+          @if (imp.avisos.length > 0) {
+            <ul>
+              @for (aviso of imp.avisos; track aviso) {
+                <li>{{ aviso }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </section>
+
+    <div class="campo">
+      <label for="titulo">Título</label>
+      <input id="titulo" type="text" formControlName="titulo" />
+      @if (facade.form.controls.titulo.invalid && facade.form.controls.titulo.touched) {
+        <p class="texto-error">El título es obligatorio (máx. 120 caracteres).</p>
+      }
+    </div>
+
+    <div class="editor__fila">
+      <div class="campo">
+        <label for="area">Área</label>
+        <select id="area" formControlName="area">
+          @for (a of facade.areas; track a) {
+            <option [value]="a">{{ a }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo">
+        <label for="dificultad">Dificultad</label>
+        <select id="dificultad" formControlName="dificultad">
+          @for (d of facade.dificultades; track d) {
+            <option [value]="d">{{ facade.etiquetaDificultad[d] }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo">
+        <label for="grado">Grado</label>
+        <select id="grado" formControlName="grado">
+          @for (g of facade.grados; track g) {
+            <option [ngValue]="g">{{ g }}.º</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="texto">Texto de la lectura</label>
+      <textarea id="texto" rows="8" formControlName="texto"></textarea>
+      @if (facade.form.controls.texto.invalid && facade.form.controls.texto.touched) {
+        <p class="texto-error">El texto debe tener al menos 50 caracteres.</p>
+      }
+    </div>
+
+    <h3>Preguntas ({{ facade.preguntas.length }})</h3>
+    <div formArrayName="preguntas">
+      @for (grupo of facade.preguntas.controls; track grupo; let i = $index) {
+        <fieldset class="editor__pregunta" [formGroupName]="i">
+          <legend>Pregunta {{ i + 1 }}</legend>
+          <div class="editor__fila">
+            <div class="campo">
+              <label [for]="'tipo-' + i">Tipo</label>
+              <select [id]="'tipo-' + i" formControlName="tipo">
+                @for (t of facade.tipos; track t) {
+                  <option [value]="t">{{ facade.etiquetaTipo[t] }}</option>
+                }
+              </select>
+            </div>
+            <div class="campo editor__enunciado">
+              <label [for]="'enunciado-' + i">Enunciado</label>
+              <input [id]="'enunciado-' + i" type="text" formControlName="enunciado" />
+            </div>
+          </div>
+
+          @if (grupo.controls.tipo.value !== 'CRITICA') {
+            <div class="editor__opciones">
+              @for (opcion of grupo.controls.opciones.controls; track $index; let o = $index) {
+                <div class="editor__opcion">
+                  <input type="radio" [formControl]="grupo.controls.respuestaCorrecta" [value]="o" [name]="'correcta-' + i"
+                    [attr.aria-label]="'Marcar opción ' + (o + 1) + ' como correcta'" />
+                  <input type="text" [formControl]="opcion" [placeholder]="'Opción ' + (o + 1)"
+                    [attr.aria-label]="'Opción ' + (o + 1)" />
+                </div>
+              }
+            </div>
+            @if (grupo.errors?.['opcionesIncompletas'] && grupo.touched) {
+              <p class="texto-error">Completa al menos 2 opciones y marca una respuesta correcta no vacía.</p>
+            }
+          } @else {
+            <p class="texto-suave">Pregunta abierta: el docente la revisará manualmente.</p>
+          }
+          <button type="button" class="btn btn-peligro" (click)="facade.quitarPregunta(i)">Quitar pregunta</button>
+        </fieldset>
+      }
+    </div>
+
+    <div class="editor__agregar">
+      @for (t of facade.tipos; track t) {
+        <button type="button" class="btn btn-secundario" (click)="facade.agregarPregunta(t)">+ {{ facade.etiquetaTipo[t] }}</button>
+      }
+    </div>
+
+    <div class="editor__acciones">
+      <button type="button" class="btn btn-secundario btn-grande" (click)="facade.cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primario btn-grande" [disabled]="facade.guardando()">Guardar lectura</button>
+    </div>
+  </form>
+} @else {
+  <section class="tarjeta">
+    <div class="lista__barra">
+      <div class="segmentos" aria-label="Filtrar por grado">
+        <button type="button" [class.activo]="facade.filtroGrado() === 0" (click)="facade.filtrarPorGrado(0)">Todos</button>
+        @for (g of facade.grados; track g) {
+          <button type="button" [class.activo]="facade.filtroGrado() === g" (click)="facade.filtrarPorGrado(g)">{{ g }}.º</button>
+        }
+      </div>
+      <button type="button" class="btn btn-primario btn-grande" (click)="facade.nuevo()">+ Nueva lectura</button>
+    </div>
+
+    <div class="tabla-responsive">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th scope="col">Título</th>
+            <th scope="col">Grado</th>
+            <th scope="col">Área</th>
+            <th scope="col">Dificultad</th>
+            <th scope="col">Preguntas</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (l of facade.lecturasFiltradas(); track l.id) {
+            <tr>
+              <td>{{ l.titulo }}</td>
+              <td>{{ l.grado }}.º</td>
+              <td>{{ l.area }}</td>
+              <td>{{ facade.etiquetaDificultad[l.dificultad] }}</td>
+              <td>{{ l.preguntas.length }}</td>
+              <td class="lista__acciones">
+                <button type="button" class="btn btn-secundario" (click)="facade.editar(l)">Editar</button>
+                <button type="button" class="btn btn-peligro" (click)="facade.eliminar(l)">Eliminar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="vacio">No hay lecturas registradas.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+}

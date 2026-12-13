@@ -1,0 +1,220 @@
+.lista {
+  &__barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__acciones {
+    display: flex;
+    gap: 0.4rem;
+
+    .btn {
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+    }
+  }
+}
+
+.editor {
+  border-top: 6px solid var(--dorado);
+
+  &__fila {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0 1rem;
+  }
+
+  &__enunciado {
+    grid-column: span 2;
+
+    @media (max-width: 720px) {
+      grid-column: auto;
+    }
+  }
+
+  &__pregunta {
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 0 0 1rem;
+
+    legend {
+      font-weight: 800;
+      color: var(--guinda);
+    }
+  }
+
+  &__opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  &__opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    input[type='radio'] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--guinda);
+    }
+  }
+
+  &__agregar,
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  &__acciones {
+    justify-content: flex-end;
+  }
+}
+
+// ---------- Importar lectura ----------
+.importar {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--dorado);
+  border-radius: 12px;
+  background: var(--fondo);
+
+  &__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    p {
+      margin: 0.2rem 0 0;
+      font-size: 0.9rem;
+    }
+  }
+
+  &__cuerpo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+
+    @media (max-width: 760px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__zona {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    min-height: 180px;
+    padding: 1.25rem;
+    border: 2px dashed var(--borde);
+    border-radius: 12px;
+    background: var(--blanco);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+
+    &:hover,
+    &:focus-within,
+    &--activa {
+      border-color: var(--guinda);
+      background: var(--guinda-suave);
+    }
+
+    &:focus-within {
+      outline: 3px solid var(--dorado);
+      outline-offset: 2px;
+    }
+
+    span {
+      font-size: 0.85rem;
+    }
+  }
+
+  &__icono {
+    font-size: 2rem !important;
+  }
+
+  &__pegar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      flex: 1;
+      font-size: 0.92rem;
+    }
+
+    .btn {
+      align-self: flex-end;
+    }
+  }
+
+  &__ayuda {
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+
+    summary {
+      font-weight: 700;
+      color: var(--guinda);
+      cursor: pointer;
+    }
+
+    ul {
+      margin: 0.5rem 0 0.75rem;
+      padding-left: 1.25rem;
+    }
+
+    code {
+      padding: 0 0.3rem;
+      border-radius: 4px;
+      background: var(--guinda-suave);
+      color: var(--guinda);
+    }
+  }
+
+  &__mensaje {
+    margin: 1rem 0 0;
+  }
+
+  &__resultado {
+    padding: 0.75rem 1rem;
+    border-left: 5px solid var(--exito);
+    border-radius: 8px;
+    background: #e3f3e9;
+    font-size: 0.92rem;
+
+    p {
+      margin: 0;
+      color: var(--exito);
+    }
+
+    ul {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+      color: #6b5205;
+    }
+  }
+}

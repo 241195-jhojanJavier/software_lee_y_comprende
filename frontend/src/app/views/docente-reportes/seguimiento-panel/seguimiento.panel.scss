@@ -1,0 +1,130 @@
+.seg {
+  &__barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 0.6rem;
+    flex: 1 1 560px;
+
+    @media (max-width: 720px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__acciones {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  &__servidor {
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px dashed var(--guinda-suave);
+    border-radius: 12px;
+
+    h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+    }
+  }
+
+  &__servidor-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.6rem;
+    color: var(--texto-suave);
+
+    span {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+  }
+
+  &__resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+
+    div {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: var(--guinda-suave);
+      color: var(--texto-suave);
+    }
+
+    span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--guinda);
+    }
+  }
+
+  &__dificultad {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    background: #fdecea;
+    color: var(--error);
+
+    &--NINGUNA {
+      background: #e3f3e9;
+      color: var(--exito);
+    }
+
+    &--SIN_DATOS {
+      background: #eee;
+      color: var(--texto-suave);
+    }
+  }
+
+  &__oral {
+    font-weight: 700;
+    color: var(--exito);
+
+    &--media {
+      color: #8a6d0b;
+    }
+
+    &--baja {
+      color: var(--error);
+    }
+  }
+
+  &__fila {
+    cursor: pointer;
+
+    &:hover td {
+      background: var(--guinda-suave);
+    }
+  }
+
+  &__nombre {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--guinda);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  &__nota {
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+  }
+}

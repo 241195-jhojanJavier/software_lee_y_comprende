@@ -1,0 +1,133 @@
+<section class="tarjeta">
+  <div class="solo-imprimir">
+    <h2>I.E. Micaela Bastidas Puyucahua — Reporte de seguimiento lector</h2>
+  </div>
+
+  <div class="seg__barra no-imprimir">
+    <form class="seg__filtros" [formGroup]="facade.filtrosForm">
+      <label class="sr-only" for="seg-busqueda">Buscar estudiante</label>
+      <input id="seg-busqueda" type="search" formControlName="busqueda" placeholder="🔍 Buscar estudiante" />
+      <label class="sr-only" for="seg-grado">Grado</label>
+      <select id="seg-grado" formControlName="grado">
+        <option [ngValue]="0">Todos los grados</option>
+        @for (g of facade.grados; track g) {
+          <option [ngValue]="g">{{ g }}.º grado</option>
+        }
+      </select>
+      <label class="sr-only" for="seg-dificultad">Dificultad predominante</label>
+      <select id="seg-dificultad" formControlName="predominante">
+        <option value="">Toda dificultad</option>
+        @for (d of facade.opcionesPredominante; track d) {
+          <option [value]="d">{{ facade.etiquetaPredominante[d] }}</option>
+        }
+      </select>
+      <button type="button" class="btn btn-secundario" (click)="facade.limpiarFiltros()">Limpiar</button>
+    </form>
+    <div class="seg__acciones">
+      <button type="button" class="btn btn-primario" [disabled]="facade.exportando()" (click)="facade.exportarPdf()">
+        📄 {{ facade.exportando() ? 'Generando…' : 'Exportar PDF' }}
+      </button>
+      <button type="button" class="btn btn-dorado" (click)="facade.imprimir()">🖨️ Imprimir</button>
+    </div>
+  </div>
+
+  <div class="seg__resumen">
+    <div><span>{{ facade.resumen().estudiantes }}</span> estudiantes</div>
+    <div><span>{{ facade.resumen().promedio }}</span> promedio del grupo</div>
+    <div>
+      <span>{{ facade.resumen().lecturaOral === null ? '—' : facade.resumen().lecturaOral + '%' }}</span>
+      lectura en voz alta correcta (promedio)
+    </div>
+    <div>
+      <span>{{ facade.etiquetaPredominante[facade.resumen().predominante] }}</span>
+      dificultad predominante del grupo
+    </div>
+  </div>
+
+  @if (facade.reporte(); as r) {
+    <div class="seg__servidor" aria-live="polite">
+      <h3>
+        Reporte del servidor
+        <small class="texto-suave">
+          · {{ r.grado ? r.grado + '.º grado' : 'todos los grados' }} · consulta con Criteria JPA (GET /api/reportes)
+        </small>
+      </h3>
+      <div class="seg__servidor-datos">
+        <div><span>{{ r.totalEvaluaciones }}</span> evaluaciones</div>
+        <div><span>{{ r.evaluacionesPendientes }}</span> pendientes de revisión</div>
+        <div><span>{{ r.promedioVigesimal }}</span> promedio (0–20)</div>
+        <div>
+          <span>{{ r.dificultadPredominante ? facade.etiquetaDificultadBd[r.dificultadPredominante] : '—' }}</span>
+          dificultad de lecturas más frecuente
+        </div>
+        @for (d of facade.dificultadesBd; track d) {
+          <div><span>{{ r.lecturasPorDificultad[d] ?? 0 }}</span> lecturas {{ facade.etiquetaDificultadBd[d] | lowercase }}</div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="tabla-responsive">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">Estudiante</th>
+          <th scope="col">Grado</th>
+          <th scope="col">Lecturas</th>
+          <th scope="col">Promedio</th>
+          <th scope="col">Literal</th>
+          <th scope="col">Inferencial</th>
+          <th scope="col">Crítico</th>
+          <th scope="col" title="Porcentaje promedio de palabras bien leídas en voz alta">🎤 Lectura oral</th>
+          <th scope="col">Dificultad predominante</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (f of facade.filas(); track f.estudianteId) {
+          <tr class="seg__fila" (click)="ficha.abrir(f)">
+            <td>
+              <button type="button" class="seg__nombre" [attr.aria-label]="'Ver ficha de ' + f.nombre"
+                (click)="$event.stopPropagation(); ficha.abrir(f)">{{ f.nombre }}</button>
+            </td>
+            <td>{{ f.grado }}.º</td>
+            <td>{{ f.lecturas }}</td>
+            <td><strong>{{ f.promedio }}</strong></td>
+            <td>{{ f.literal === null ? '—' : f.literal + '%' }}</td>
+            <td>{{ f.inferencial === null ? '—' : f.inferencial + '%' }}</td>
+            <td>
+              {{ f.critica === null ? '—' : f.critica + '%' }}
+              @if (f.pendientes > 0) {
+                <small class="texto-suave">({{ f.pendientes }} pend.)</small>
+              }
+            </td>
+            <td>
+              @if (f.lecturaOral === null) {
+                —
+              } @else {
+                <span class="seg__oral" [class.seg__oral--baja]="f.lecturaOral < 60" [class.seg__oral--media]="f.lecturaOral >= 60 && f.lecturaOral < 85">
+                  {{ f.lecturaOral }}%
+                </span>
+                <small class="texto-suave">({{ f.intentosOrales }})</small>
+              }
+            </td>
+            <td>
+              <span class="seg__dificultad" [class]="'seg__dificultad--' + f.predominante">
+                {{ facade.etiquetaPredominante[f.predominante] }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9" class="vacio">No hay estudiantes que coincidan con los filtros.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="texto-suave seg__nota">
+    La dificultad predominante es el nivel de comprensión con menor porcentaje de acierto (por debajo del 75 %).
+    <span class="no-imprimir">Haz clic en un estudiante para ver su ficha personalizada.</span>
+  </p>
+</section>
+
+<app-ficha-estudiante-panel />

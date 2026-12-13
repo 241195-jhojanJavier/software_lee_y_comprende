@@ -1,0 +1,28 @@
+<section>
+  <h2>Respuestas críticas pendientes</h2>
+  <ul class="revision">
+    @for (r of facade.pendientes(); track r.id) {
+      <li class="tarjeta revision__item">
+        <div class="revision__meta">
+          <strong>{{ r.estudianteNombre }}</strong>
+          <span class="etiqueta">{{ r.grado }}.º grado</span>
+          <span class="etiqueta etiqueta-dorada">{{ r.lecturaTitulo }}</span>
+        </div>
+        <p class="revision__pregunta">{{ r.enunciado }}</p>
+        <blockquote>{{ r.texto || '(Sin respuesta)' }}</blockquote>
+        <label class="sr-only" [for]="'comentario-' + r.id">Comentario para el estudiante</label>
+        <textarea [id]="'comentario-' + r.id" rows="2" [formControl]="facade.comentario(r.id)"
+          placeholder="Comentario opcional para el estudiante"></textarea>
+        <div class="revision__acciones">
+          @for (o of facade.opcionesPuntaje; track o.valor) {
+            <button type="button" class="btn" [class.btn-primario]="o.valor === 1"
+              [class.btn-dorado]="o.valor === 0.5" [class.btn-peligro]="o.valor === 0"
+              (click)="facade.calificar(r, o.valor)">{{ o.etiqueta }}</button>
+          }
+        </div>
+      </li>
+    } @empty {
+      <li class="tarjeta vacio">🎉 No hay respuestas críticas pendientes de revisión.</li>
+    }
+  </ul>
+</section>

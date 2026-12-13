@@ -1,0 +1,19 @@
+.docente__pestanas {
+  margin-bottom: 1.25rem;
+
+  button {
+    min-height: 54px;
+  }
+}
+
+.docente__contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--dorado);
+  color: var(--guinda-hover);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,243 @@
+@if (facade.seleccionado(); as fila) {
+  <div class="ficha__fondo no-imprimir" (click)="facade.cerrar()"></div>
+  <aside class="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
+    <header class="ficha__cabecera">
+      <div>
+        <p class="ficha__antetitulo">Ficha del estudiante</p>
+        <h2 id="ficha-titulo">{{ fila.nombre }}</h2>
+        <p class="ficha__sub">
+          {{ fila.grado }}.º grado
+          @if (facade.estudiante(); as e) {
+            · {{ e.puntos }} puntos · {{ facade.nivelLector().nombre }}
+          }
+        </p>
+      </div>
+      <div class="ficha__acciones">
+        <button type="button" class="btn btn-primario" [disabled]="facade.cargando() || facade.exportando()"
+          (click)="facade.exportarPdf()">
+          📄 {{ facade.exportando() ? 'Generando…' : 'Exportar PDF' }}
+        </button>
+        <button type="button" class="ficha__cerrar" aria-label="Cerrar ficha" (click)="facade.cerrar()">✕</button>
+      </div>
+    </header>
+
+    <div class="ficha__cuerpo">
+      @if (facade.error(); as error) {
+        <p class="alerta-error" role="alert">{{ error }}</p>
+      } @else if (facade.cargando()) {
+        <p class="vacio">Cargando estadísticas…</p>
+      } @else {
+        <!-- Indicadores principales -->
+        <section class="ficha__kpis">
+          <div>
+            <span class="ficha__valor">{{ facade.historial().length }}</span>
+            <span>Lecturas completadas</span>
+          </div>
+          <div>
+            <span class="ficha__valor">{{ facade.promedio() }}</span>
+            <span>
+              Promedio
+              @if (facade.calificativoPromedio(); as c) {
+                · <strong>{{ c.codigo }}</strong> {{ c.descripcion }}
+              }
+            </span>
+          </div>
+          <div>
+            <span class="ficha__valor">{{ facade.mejorNota() ?? '—' }} / {{ facade.peorNota() ?? '—' }}</span>
+            <span>Mejor / más baja</span>
+          </div>
+          <div>
+            <span class="ficha__valor">{{ facade.ultimaNota() ?? '—' }}</span>
+            <span>
+              Última nota · {{ facade.iconoTendencia[facade.tendencia().tipo] }}
+              {{ facade.etiquetaTendencia[facade.tendencia().tipo] }}
+              @if (facade.tendencia().tipo !== 'SIN_DATOS') {
+                ({{ facade.tendencia().diferencia > 0 ? '+' : '' }}{{ facade.tendencia().diferencia }})
+              }
+            </span>
+          </div>
+        </section>
+
+        <!-- Niveles de comprensión -->
+        <section class="ficha__seccion">
+          <h3>Niveles de comprensión</h3>
+          <p class="texto-suave">
+            Dificultad predominante:
+            <strong class="ficha__estado" [class]="'ficha__estado--' + facade.predominante()">
+              {{ facade.etiquetaPredominante[facade.predominante()] }}
+            </strong>
+          </p>
+          <ul class="ficha__niveles">
+            @for (n of facade.niveles(); track n.tipo) {
+              <li>
+                <div class="ficha__nivel-cabecera">
+                  <strong>{{ n.etiqueta }}</strong>
+                  <span>
+                    {{ n.porcentaje === null ? '—' : n.porcentaje + '%' }}
+                    <span class="ficha__estado" [class]="'ficha__estado--' + n.estado">{{ facade.etiquetaEstado[n.estado] }}</span>
+                  </span>
+                </div>
+                <div class="barra" role="progressbar" [attr.aria-label]="'Acierto ' + n.etiqueta"
+                  [attr.aria-valuenow]="n.porcentaje ?? 0" aria-valuemin="0" aria-valuemax="100">
+                  <span [style.width.%]="n.porcentaje ?? 0"></span>
+                </div>
+                <small class="texto-suave">
+                  {{ n.correctas }} de {{ n.evaluadas }} correctas
+                  @if (n.pendientes > 0) {
+                    · {{ n.pendientes }} pendiente(s) de revisión
+                  }
+                </small>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Lectura en voz alta -->
+        <section class="ficha__seccion">
+          <h3>🎤 Lectura en voz alta</h3>
+          @if (facade.oral(); as oral) {
+            <div class="ficha__oral">
+              <div [class]="'ficha__oral-principal ficha__oral-principal--' + oral.nivel">
+                <span class="ficha__valor">{{ oral.promedio }}%</span>
+                <span>palabras bien leídas (promedio)</span>
+                <strong>{{ facade.etiquetaFluidez[oral.nivel] }}</strong>
+              </div>
+              <dl class="ficha__oral-datos">
+                <div><dt>Lecturas en voz alta</dt><dd>{{ oral.intentos }}</dd></div>
+                <div><dt>Mejor / última</dt><dd>{{ oral.mejor }}% / {{ oral.ultima }}%</dd></div>
+                <div><dt>Velocidad</dt><dd>{{ oral.ppm }} palabras/min</dd></div>
+                <div>
+                  <dt>Tendencia</dt>
+                  <dd>{{ facade.iconoTendencia[oral.tendencia] }} {{ facade.etiquetaTendencia[oral.tendencia] }}</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="ficha__oral-barra" role="img"
+              [attr.aria-label]="oral.correctas + ' bien leídas, ' + oral.aproximadas + ' mal vocalizadas, ' + oral.omitidas + ' faltantes'">
+              <span class="ficha__oral-correctas" [style.width.%]="(oral.correctas / oral.palabras) * 100"></span>
+              <span class="ficha__oral-aproximadas" [style.width.%]="(oral.aproximadas / oral.palabras) * 100"></span>
+              <span class="ficha__oral-omitidas" [style.width.%]="(oral.omitidas / oral.palabras) * 100"></span>
+            </div>
+            <p class="ficha__oral-leyenda texto-suave">
+              <span class="ficha__oral-correctas"></span> {{ oral.correctas }} bien leídas
+              <span class="ficha__oral-aproximadas"></span> {{ oral.aproximadas }} mal vocalizadas
+              <span class="ficha__oral-omitidas"></span> {{ oral.omitidas }} faltantes
+            </p>
+            <div class="tabla-responsive">
+              <table class="tabla ficha__tabla">
+                <thead>
+                  <tr>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Lectura</th>
+                    <th scope="col">% correcto</th>
+                    <th scope="col">Bien / mal voc. / faltan</th>
+                    <th scope="col">Palabras/min</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (o of facade.oralesRecientes(); track o.id) {
+                    <tr>
+                      <td>{{ o.fechaCorta }}</td>
+                      <td>{{ o.lecturaTitulo }}</td>
+                      <td>
+                        <strong>{{ o.precision }}%</strong>
+                        <div class="ficha__mini-barra"><span [style.width.%]="o.precision"></span></div>
+                      </td>
+                      <td>{{ o.correctas }} / {{ o.aproximadas }} / {{ o.omitidas }}</td>
+                      <td>{{ o.palabrasPorMinuto }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <p class="texto-suave">Aún no ha leído en voz alta. Puede hacerlo con el botón 🎤 dentro de cada lectura.</p>
+          }
+        </section>
+
+        <!-- Distribución de calificativos -->
+        <section class="ficha__seccion">
+          <h3>Calificativos obtenidos</h3>
+          <div class="ficha__distribucion">
+            @for (d of facade.distribucion(); track d.codigo) {
+              <div [class]="'ficha__cal ficha__cal--' + d.codigo">
+                <span class="ficha__valor">{{ d.cantidad }}</span>
+                <span>{{ d.codigo }}</span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Historial -->
+        <section class="ficha__seccion">
+          <h3>Historial de lecturas</h3>
+          <div class="tabla-responsive">
+            <table class="tabla ficha__tabla">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Lectura</th>
+                  <th scope="col">Nota</th>
+                  <th scope="col">Literal</th>
+                  <th scope="col">Inferencial</th>
+                  <th scope="col">Crítico</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (e of facade.evaluaciones(); track e.id) {
+                  <tr>
+                    <td>{{ e.fecha }}</td>
+                    <td>{{ e.lectura }}</td>
+                    <td>
+                      <div class="ficha__nota">
+                        <strong>{{ e.nota }}</strong>
+                        <span [class]="'ficha__cal-chip ficha__cal--' + e.calificativo.codigo" [title]="e.calificativo.descripcion">
+                          {{ e.calificativo.codigo }}
+                        </span>
+                      </div>
+                      <div class="ficha__mini-barra"><span [style.width.%]="(e.nota / 20) * 100"></span></div>
+                    </td>
+                    <td>{{ e.literal === null ? '—' : e.literal + '%' }}</td>
+                    <td>{{ e.inferencial === null ? '—' : e.inferencial + '%' }}</td>
+                    <td>
+                      {{ e.critica === null ? '—' : e.critica + '%' }}
+                      @if (e.pendientes > 0) {
+                        <small class="texto-suave">({{ e.pendientes }} pend.)</small>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6" class="vacio">Este estudiante aún no ha resuelto lecturas.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Insignias -->
+        <section class="ficha__seccion">
+          <h3>Insignias</h3>
+          <ul class="ficha__insignias">
+            @for (i of facade.estudiante()?.insignias ?? []; track i.codigo) {
+              <li class="etiqueta etiqueta-dorada" [title]="i.descripcion">{{ i.icono }} {{ i.nombre }}</li>
+            } @empty {
+              <li class="texto-suave">Aún no tiene insignias.</li>
+            }
+          </ul>
+        </section>
+
+        <!-- Recomendaciones -->
+        <section class="ficha__seccion">
+          <h3>Recomendaciones pedagógicas</h3>
+          <ul class="ficha__recomendaciones">
+            @for (r of facade.recomendaciones(); track r) {
+              <li>{{ r }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </aside>
+}

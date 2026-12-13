@@ -1,0 +1,32 @@
+<div class="contenedor">
+  <header class="docente__cabecera no-imprimir">
+    <h1>Panel docente</h1>
+    <p class="texto-suave">Gestiona lecturas, revisa respuestas críticas y da seguimiento a tus estudiantes.</p>
+  </header>
+
+  <nav class="segmentos docente__pestanas no-imprimir" role="tablist" aria-label="Secciones del panel docente">
+    <button type="button" role="tab" [class.activo]="pestana() === 'seguimiento'"
+      [attr.aria-selected]="pestana() === 'seguimiento'" (click)="abrir('seguimiento')">📊 Seguimiento</button>
+    <button type="button" role="tab" [class.activo]="pestana() === 'revision'"
+      [attr.aria-selected]="pestana() === 'revision'" (click)="abrir('revision')">
+      📝 Revisión crítica
+      @if (revision.pendientes().length > 0) {
+        <span class="docente__contador">{{ revision.pendientes().length }}</span>
+      }
+    </button>
+    <button type="button" role="tab" [class.activo]="pestana() === 'lecturas'"
+      [attr.aria-selected]="pestana() === 'lecturas'" (click)="abrir('lecturas')">📚 Lecturas y preguntas</button>
+  </nav>
+
+  @switch (pestana()) {
+    @case ('seguimiento') {
+      <app-seguimiento-panel />
+    }
+    @case ('revision') {
+      <app-revision-panel />
+    }
+    @case ('lecturas') {
+      <app-lecturas-panel />
+    }
+  }
+</div>
