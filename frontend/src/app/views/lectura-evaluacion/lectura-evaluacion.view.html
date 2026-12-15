@@ -81,7 +81,7 @@
         }
       </section>
 
-      <div class="texto__contenido" tabindex="0" aria-label="Texto de la lectura">
+      <div class="texto__contenido">
         @if (oral.activa()) {
           <p>@for (s of oral.segmentos(); track $index) {@if (oral.estadoDe(s); as estado) {<span class="palabra" [class]="'palabra palabra--' + estado" [title]="oral.etiquetaPalabra[estado]">{{ s.texto }}</span>} @else {<ng-container>{{ s.texto }}</ng-container>}}</p>
         } @else {

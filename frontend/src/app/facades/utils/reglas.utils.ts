@@ -85,7 +85,7 @@ export function dificultadPredominante(desglose: readonly DesgloseNivel[]): Difi
   if (evaluados.length === 0) {
     return 'SIN_DATOS';
   }
-  const peor = evaluados.reduce((min, d) => (d.porcentaje < min.porcentaje ? d : min));
+  const peor = evaluados.reduce((min, d) => (d.porcentaje < min.porcentaje ? d : min), evaluados[0]);
   return peor.porcentaje >= UMBRAL_DOMINIO ? 'NINGUNA' : peor.tipo;
 }
 

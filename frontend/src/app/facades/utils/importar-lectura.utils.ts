@@ -141,11 +141,13 @@ function interpretarJson(contenido: string, avisos: string[]): LecturaImportada 
 }
 
 // ---------- Texto plano / Markdown ----------
-const CAMPO = /^\s*(?:#+\s*)?(t[ií]tulo|[aá]rea|grado|dificultad|nivel)\s*:\s*(.*)$/i;
-const INICIO_TEXTO = /^\s*(?:#+\s*)?(texto|lectura|contenido)\s*:\s*(.*)$/i;
-const INICIO_PREGUNTAS = /^\s*(?:#+\s*)?preguntas\s*:?\s*$/i;
-const PREGUNTA = /^\s*(?:\d+[.)]\s*)?\[\s*([a-záéíóú]+)\s*\]\s*(.+)$/i;
-const OPCION = /^\s*(\*)?\s*([a-h])[).]\s*(.+?)\s*(\*)?\s*$/i;
+// Los patrones se aplican a la línea ya recortada (trim) y no dejan cuantificadores
+// contiguos que se solapen, para evitar backtracking super-lineal.
+const CAMPO = /^(?:#+\s*)?(t[ií]tulo|[aá]rea|grado|dificultad|nivel)\s*:(.*)$/i;
+const INICIO_TEXTO = /^(?:#+\s*)?(texto|lectura|contenido)\s*:(.*)$/i;
+const INICIO_PREGUNTAS = /^(?:#+\s*)?preguntas\s?:?$/i;
+const PREGUNTA = /^(?:\d+[.)]\s*)?\[\s*([a-záéíóú]+)\s*\](.+)$/i;
+const OPCION = /^(\*)?\s*([a-h])[).](.+)$/i;
 
 function interpretarPreguntas(lineas: string[], avisos: string[]): Pregunta[] {
   const preguntas: Pregunta[] = [];
@@ -162,10 +164,11 @@ function interpretarPreguntas(lineas: string[], avisos: string[]): Pregunta[] {
   };
 
   for (const linea of lineas) {
-    if (!linea.trim()) {
+    const limpia = linea.trim();
+    if (!limpia) {
       continue;
     }
-    const pregunta = PREGUNTA.exec(linea);
+    const pregunta = PREGUNTA.exec(limpia);
     if (pregunta) {
       cerrar();
       const tipo = aTipo(pregunta[1]);
@@ -181,17 +184,22 @@ function interpretarPreguntas(lineas: string[], avisos: string[]): Pregunta[] {
       };
       continue;
     }
-    const opcion = OPCION.exec(linea);
+    const opcion = OPCION.exec(limpia);
     const preguntaActual = actual as Pregunta | null;
     if (opcion && preguntaActual && preguntaActual.tipo !== 'CRITICA') {
-      if (opcion[1] || opcion[4]) {
+      let textoOpcion = opcion[3].trim();
+      const marcada = textoOpcion.endsWith('*');
+      if (marcada) {
+        textoOpcion = textoOpcion.slice(0, -1).trim();
+      }
+      if (opcion[1] || marcada) {
         preguntaActual.respuestaCorrecta = preguntaActual.opciones.length;
       }
-      preguntaActual.opciones.push(opcion[3].trim());
+      preguntaActual.opciones.push(textoOpcion);
       continue;
     }
     if (preguntaActual) {
-      preguntaActual.enunciado = `${preguntaActual.enunciado} ${linea.trim()}`;
+      preguntaActual.enunciado = `${preguntaActual.enunciado} ${limpia}`;
     }
   }
   cerrar();
@@ -211,14 +219,15 @@ function interpretarTexto(contenido: string, nombreArchivo: string, avisos: stri
       lineasPreguntas.push(linea);
       continue;
     }
-    if (INICIO_PREGUNTAS.test(linea) || (PREGUNTA.test(linea) && cuerpo.some((l) => l.trim()))) {
+    const limpia = linea.trim();
+    if (INICIO_PREGUNTAS.test(limpia) || (PREGUNTA.test(limpia) && cuerpo.some((l) => l.trim()))) {
       enPreguntas = true;
-      if (PREGUNTA.test(linea)) {
+      if (PREGUNTA.test(limpia)) {
         lineasPreguntas.push(linea);
       }
       continue;
     }
-    const campo = enTexto ? null : CAMPO.exec(linea);
+    const campo = enTexto ? null : CAMPO.exec(limpia);
     if (campo) {
       const [, nombre, valor] = campo;
       const clave = sinTildes(nombre);
@@ -242,11 +251,11 @@ function interpretarTexto(contenido: string, nombreArchivo: string, avisos: stri
       }
       continue;
     }
-    const inicioTexto = INICIO_TEXTO.exec(linea);
+    const inicioTexto = INICIO_TEXTO.exec(limpia);
     if (inicioTexto && !enTexto) {
       enTexto = true;
       if (inicioTexto[2].trim()) {
-        cuerpo.push(inicioTexto[2]);
+        cuerpo.push(inicioTexto[2].trim());
       }
       continue;
     }

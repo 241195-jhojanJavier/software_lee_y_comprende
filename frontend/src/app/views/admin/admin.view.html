@@ -191,8 +191,8 @@
         <tbody>
           @if (facade.cargandoUsuarios()) {
             @for (i of [1, 2, 3, 4]; track i) {
-              <tr class="admin__fila-esqueleto" aria-hidden="true">
-                <td colspan="7"><span class="admin__esqueleto"></span></td>
+              <tr class="admin__fila-esqueleto">
+                <td colspan="7"><span class="admin__esqueleto" aria-hidden="true"></span></td>
               </tr>
             }
           } @else {
