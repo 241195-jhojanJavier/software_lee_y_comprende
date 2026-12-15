@@ -1,10 +1,11 @@
-// Prueba de concurrencia: cuántos usuarios simultáneos responden en 3 s o menos.
+// Prueba de concurrencia: cuántos usuarios simultáneos reciben TODAS sus respuestas en 3 s o menos.
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 const API = __ENV.API || 'http://localhost:8081/api';
 const VUS = Number(__ENV.VUS || 10);
 const DURACION = __ENV.DURACION || '1m';
+const SALIDA = __ENV.SALIDA || 'k6/resultados';
 const CLAVE = __ENV.CLAVE || '123456'; // cuentas de prueba locales
 
 export const options = {
@@ -15,7 +16,8 @@ export const options = {
   ],
   // Solo se mide la carga; la preparación (setup) no cuenta.
   thresholds: {
-    'http_req_duration{scenario:default}': ['p(95)<=3000'],
+    // Requisito: ninguna respuesta debe tardar mas de 3 segundos.
+    'http_req_duration{scenario:default}': ['max<=3000'],
     'http_req_failed{scenario:default}': ['rate<0.01'],
     'http_reqs{scenario:default}': ['count>0'],
   },
@@ -81,12 +83,12 @@ export function handleSummary(data) {
   const t = data.metrics['http_req_duration{scenario:default}'].values;
   const fallos = data.metrics['http_req_failed{scenario:default}'].values.rate * 100;
   const peticiones = data.metrics['http_reqs{scenario:default}'].values;
-  const cumple = t['p(95)'] <= 3000 && fallos < 1;
+  const cumple = t.max <= 3000 && fallos < 1;
   const fila = `| ${VUS} | ${peticiones.count} | ${peticiones.rate.toFixed(1)} | ${t.avg.toFixed(0)} | `
     + `${t['p(95)'].toFixed(0)} | ${t.max.toFixed(0)} | ${fallos.toFixed(2)} % | ${cumple ? 'Sí' : 'No'} |\n`;
   return {
     stdout: `\nUsuarios | Peticiones | Pet/s | Prom ms | p95 ms | Máx ms | Errores | Cumple\n${fila}`,
-    [`k6/resultados/nivel-${String(VUS).padStart(4, '0')}.md`]: fila,
-    [`k6/resultados/nivel-${String(VUS).padStart(4, '0')}.json`]: JSON.stringify(data, null, 2),
+    [`${SALIDA}/nivel-${String(VUS).padStart(4, '0')}.md`]: fila,
+    [`${SALIDA}/nivel-${String(VUS).padStart(4, '0')}.json`]: JSON.stringify(data, null, 2),
   };
 }
