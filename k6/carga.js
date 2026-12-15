@@ -20,6 +20,11 @@ export const options = {
     'http_req_duration{scenario:default}': ['max<=3000'],
     'http_req_failed{scenario:default}': ['rate<0.01'],
     'http_reqs{scenario:default}': ['count>0'],
+    // Submetricas por tipo de peticion (solo para el reporte).
+    'http_req_duration{name:login}': ['max>=0'],
+    'http_req_duration{name:listar lecturas}': ['max>=0'],
+    'http_req_duration{name:ver lectura}': ['max>=0'],
+    'http_req_duration{name:mis resultados}': ['max>=0'],
   },
   setupTimeout: '3m',
   summaryTrendStats: ['avg', 'med', 'p(90)', 'p(95)', 'p(99)', 'max'],
@@ -84,10 +89,12 @@ export function handleSummary(data) {
   const fallos = data.metrics['http_req_failed{scenario:default}'].values.rate * 100;
   const peticiones = data.metrics['http_reqs{scenario:default}'].values;
   const cumple = t.max <= 3000 && fallos < 1;
+  const mx = (n) => { const m = data.metrics[`http_req_duration{name:${n}}`]; return m ? m.values.max.toFixed(0) : '-'; };
   const fila = `| ${VUS} | ${peticiones.count} | ${peticiones.rate.toFixed(1)} | ${t.avg.toFixed(0)} | `
-    + `${t['p(95)'].toFixed(0)} | ${t.max.toFixed(0)} | ${fallos.toFixed(2)} % | ${cumple ? 'Sí' : 'No'} |\n`;
+    + `${t['p(95)'].toFixed(0)} | ${t.max.toFixed(0)} | ${mx('login')} | ${mx('listar lecturas')} | ${mx('ver lectura')} | ${mx('mis resultados')} | `
+    + `${fallos.toFixed(2)} % | ${cumple ? 'Sí' : 'No'} |\n`;
   return {
-    stdout: `\nUsuarios | Peticiones | Pet/s | Prom ms | p95 ms | Máx ms | Errores | Cumple\n${fila}`,
+    stdout: `\nUsuarios | Peticiones | Pet/s | Prom | p95 | Máx | Máx login | Máx listar | Máx ver | Máx resultados | Errores | Cumple\n${fila}`,
     [`${SALIDA}/nivel-${String(VUS).padStart(4, '0')}.md`]: fila,
     [`${SALIDA}/nivel-${String(VUS).padStart(4, '0')}.json`]: JSON.stringify(data, null, 2),
   };
