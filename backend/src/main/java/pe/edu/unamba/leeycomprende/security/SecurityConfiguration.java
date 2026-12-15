@@ -1,11 +1,13 @@
 package pe.edu.unamba.leeycomprende.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import pe.edu.unamba.leeycomprende.dto.response.ApiErrorResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.HttpStatus;
@@ -15,6 +17,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -38,8 +41,13 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper objectMapper,
                                                    KeycloakJwtConverter jwtConverter) throws Exception {
         return http
-                // La autenticación es stateless y usa JWT en Authorization, no cookies de sesión.
-                .csrf(csrf -> csrf.disable())
+                // CSRF sigue activo. Solo se exime lo que no depende de cookies del navegador:
+                // las peticiones con token Bearer (que un sitio externo no puede añadir) y los
+                // endpoints públicos que se usan antes de tener sesión.
+                .csrf(csrf -> csrf.ignoringRequestMatchers(
+                        SecurityConfiguration::llevaTokenBearer,
+                        new AntPathRequestMatcher("/api/auth/**"),
+                        new AntPathRequestMatcher("/api/estudiantes", HttpMethod.POST.name())))
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(exceptions -> exceptions
@@ -61,6 +69,11 @@ public class SecurityConfiguration {
                                 escribirError(objectMapper, response, HttpStatus.UNAUTHORIZED, "Autenticación requerida"))
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter::convert)))
                 .build();
+    }
+
+    private static boolean llevaTokenBearer(HttpServletRequest request) {
+        String cabecera = request.getHeader(HttpHeaders.AUTHORIZATION);
+        return cabecera != null && cabecera.regionMatches(true, 0, "Bearer ", 0, 7);
     }
 
     private void escribirError(ObjectMapper objectMapper, HttpServletResponse response,
