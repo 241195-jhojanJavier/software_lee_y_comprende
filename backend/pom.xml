@@ -23,7 +23,7 @@
         <jjwt.version>0.12.6</jjwt.version>
         <springdoc.version>2.6.0</springdoc.version>
         <jacoco.version>0.8.12</jacoco.version>
-        <sonar.projectKey>lee-y-comprende-backend</sonar.projectKey>
+        <sonar.projectKey>Lee-y-Comprende---Backend</sonar.projectKey>
         <sonar.projectName>Lee y Comprende - Backend</sonar.projectName>
     </properties>
 
