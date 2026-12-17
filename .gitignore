@@ -16,3 +16,5 @@ coverage/
 GUIA_ESTUDIO.md
 # Resultados de carga
 k6/resultados/
+# Resultados de pruebas para TeamCity
+frontend/resultados/

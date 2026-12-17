@@ -1,0 +1,2 @@
+# Los scripts del servidor Ubuntu deben conservar fin de linea LF.
+*.sh text eol=lf
