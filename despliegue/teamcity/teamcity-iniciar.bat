@@ -9,6 +9,10 @@ if not exist "%TC_HOME%\bin\runAll.bat" (
   pause
   exit /b 1
 )
+rem Tokens de SonarQube (variables de usuario de Windows): el agente los usa en el Quality Gate.
+for %%V in (SONAR_TOKEN_BACKEND SONAR_TOKEN_FRONTEND) do (
+  for /f "tokens=2,*" %%a in ('reg query "HKCU\Environment" /v %%V 2^>nul ^| findstr /i "%%V"') do set "%%V=%%b"
+)
 cd /d "%TC_HOME%\bin"
 rem Los scripts de TeamCity se llaman entre si desde la carpeta actual.
 set "NoDefaultCurrentDirectoryInExePath="

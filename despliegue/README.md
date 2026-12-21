@@ -20,6 +20,18 @@ Si la versión nueva no responde en el servidor, se restaura sola la anterior y 
 | `despliegue/servidor/instalar.sh` | Prepara el servidor Ubuntu (una vez) |
 | `despliegue/servidor/desplegar.sh` | Activa la versión en el servidor y vuelve atrás si falla |
 
+## Quality Gate de SonarQube en el pipeline
+
+Las configuraciones **1. Backend** y **2. Frontend** terminan con dos pasos que revisan la calidad:
+
+1. **Analizar en SonarQube** (`sonar.qualitygate.wait=true`): falla si el Quality Gate de SonarQube no está en *Passed*.
+2. **Quality Gate** (`despliegue/teamcity/verificar-calidad.ps1`): exige 0 bugs, 0 vulnerabilidades, 0 code smells, 0 hotspots,
+   0 % de duplicación y cobertura ≥ 80 %.
+
+Si falla, **3. Desplegar** no se ejecuta. Requiere SonarQube encendido (`sonar.url`, por defecto `http://localhost:9000`) y los tokens
+`SONAR_TOKEN_BACKEND` y `SONAR_TOKEN_FRONTEND` como variables de usuario de Windows, que `teamcity-iniciar.bat` carga para el agente.
+Más detalle en [ENTREGA_FINAL.md](../ENTREGA_FINAL.md).
+
 ## Parte A: TeamCity en tu PC
 
 1. Ejecuta `despliegue\teamcity\teamcity-iniciar.bat` y abre http://localhost:8111.

@@ -1,0 +1,1 @@
+﻿Entorno: local | API: http://localhost:8081/api | Inicio: 2026-12-20T18:38:42
