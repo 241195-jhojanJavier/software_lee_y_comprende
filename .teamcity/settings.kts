@@ -39,11 +39,7 @@ object Backend : BuildType({
         }
         script {
             name = "Analizar en SonarQube"
-            scriptContent = """
-                set "SONAR_TOKEN=%SONAR_TOKEN_BACKEND%"
-                cd backend
-                call mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.host.url=%sonar.url% -Dsonar.qualitygate.wait=true
-            """.trimIndent()
+            scriptContent = "call despliegue\\teamcity\\analizar-backend.cmd %sonar.url%"
         }
         script {
             name = "Quality Gate (0 problemas y cobertura >= 80 %)"
@@ -73,11 +69,7 @@ object Frontend : BuildType({
         }
         script {
             name = "Analizar en SonarQube"
-            workingDir = "frontend"
-            scriptContent = """
-                set "SONAR_TOKEN=%SONAR_TOKEN_FRONTEND%"
-                call npx --yes @sonar/scan -Dsonar.host.url=%sonar.url% -Dsonar.qualitygate.wait=true
-            """.trimIndent()
+            scriptContent = "call despliegue\\teamcity\\analizar-frontend.cmd %sonar.url%"
         }
         script {
             name = "Quality Gate (0 problemas y cobertura >= 80 %)"
