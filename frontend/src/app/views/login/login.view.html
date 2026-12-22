@@ -3,7 +3,7 @@
     <span class="login__escudo" aria-hidden="true">MB</span>
     <p class="login__ie">Institución Educativa</p>
     <h1>Micaela Bastidas Puyucahua</h1>
-    <p class="login__lema">«Lee y Comprende» · Plataforma de comprensión lectora</p>
+    <p class="login__lema">«Leer y Comprender» · Plataforma de comprensión lectora</p>
   </header>
 
   <div class="tarjeta login__panel">
@@ -14,7 +14,7 @@
       </button>
       <button type="button" role="tab" [class.activo]="facade.modo() === 'DOCENTE'"
         [attr.aria-selected]="facade.modo() === 'DOCENTE'" (click)="facade.cambiarModo('DOCENTE')">
-        👩‍🏫 Docente
+        👩‍🏫 Docente/admin
       </button>
     </div>
 

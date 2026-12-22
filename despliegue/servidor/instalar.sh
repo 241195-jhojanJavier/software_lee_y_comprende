@@ -4,6 +4,8 @@
 #   sudo bash despliegue/servidor/instalar.sh <dominio> <archivo_clave_publica_de_despliegue>
 #
 # Instala MariaDB, Keycloak, Nginx y Java, genera contrasenas nuevas y deja listo el
+# CLAVE_DEMO=xxxx (opcional) fija la misma contrasena en las cuentas de la aplicacion;
+# sin ella se generan al azar. Usarla solo para demostraciones.
 # usuario "deploy", que TeamCity usa para publicar. Se puede volver a ejecutar: no
 # cambia contrasenas ni datos que ya existan.
 set -euo pipefail
@@ -52,8 +54,8 @@ DB_PASSWORD=$(aleatoria 32)
 KC_DB_PASSWORD=$(aleatoria 32)
 KC_ADMIN_PASSWORD=$(aleatoria 24)
 KC_CLIENT_SECRET=$(aleatoria 40)
-CLAVE_ADMIN=$(aleatoria 12)
-CLAVE_CUENTAS=$(aleatoria 10)
+CLAVE_ADMIN=${CLAVE_DEMO:-$(aleatoria 12)}
+CLAVE_CUENTAS=${CLAVE_DEMO:-$(aleatoria 10)}
 FIN
     mv "$CONF/secretos.tmp" "$CONF/secretos" )
 fi
